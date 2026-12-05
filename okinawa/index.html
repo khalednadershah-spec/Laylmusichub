@@ -317,6 +317,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--amber)}
 .sitenav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}.sitenav::-webkit-scrollbar{display:none}
 .sitenav a{flex:none;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#cfd4dc;text-decoration:none;border:1px solid #2a3140;border-radius:999px;padding:7px 12px}
 .sitenav a:hover{border-color:var(--amber);color:var(--amber)}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:8px}
+.scr{display:block;background:var(--paper);color:var(--ink);border-radius:16px;overflow:hidden;text-decoration:none}
+.scr .ph{position:relative;aspect-ratio:16/9;background:#000}
+.scr .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.scr .ph i{position:absolute;inset:auto auto 12px 12px;width:52px;height:52px;border-radius:50%;background:var(--hibiscus);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.scr .ph i svg{width:22px;height:22px;fill:#fff;margin-left:3px}
+.scr .t{padding:16px 20px 18px}
+.scr .k{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#8a5a08}
+.scr h3{font-family:var(--jp);font-weight:900;font-size:clamp(20px,2.6vw,26px);margin:6px 0 4px}
+.scr p{font-family:var(--jp);font-size:14px;line-height:1.5;color:var(--ink2);margin:0}
+.scr:hover h3,.scr:focus-visible h3{text-decoration:underline;text-underline-offset:4px}
+.scr:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
 .sec{padding:72px 0 8px;scroll-margin-top:12px}
 .sec-k{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--sea);margin-bottom:10px}
 .sec h2{font-family:var(--jp);font-weight:900;color:#f2f4f7;font-size:clamp(30px,4.6vw,46px);line-height:1.08;margin:0 0 10px}
@@ -621,6 +633,12 @@ if("IntersectionObserver" in window)new IntersectionObserver(function(es){es.for
   </div>
   <button class="mini" id="mini" type="button" aria-label="Open the boarding pass player"><i>♪</i><span id="minitxt"></span></button>
 
+  <section class="sec" id="screens"><div class="sec-k">Now showing · 上映中</div><h2>In-flight entertainment<small>Watch on YouTube</small></h2>
+    <div class="screens">
+      <a class="scr" href="https://youtu.be/O_UZgX7uFZs" target="_blank" rel="noopener"><div class="ph"><img src="commercial-thumb.webp" alt="Okinawa.. One Way… album commercial: Lilac, Asmar, Yamm and Lattam holding the album, with a red DEC 6 tag" loading="lazy" width="1200" height="675"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></div><div class="t"><span class="k">LAY-L AIR · Album commercial</span><h3>Okinawa.. One Way…</h3><p>Fourteen songs, one flight, no return ticket. Watch the full commercial on YouTube.</p></div></a>
+      <a class="scr" href="https://youtu.be/1kEj7GG8tQ8" target="_blank" rel="noopener"><div class="ph"><img src="../platform2/hero-1200.webp" alt="صوت ثاني رصيف music video: the singer at a Riyadh Metro platform at sunset" loading="lazy" width="1200" height="675"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></div><div class="t"><span class="k">Official music video · Out now</span><h3 lang="ar" dir="rtl">صوت ثاني رصيف</h3><p>A voice on the platform at sunset in Riyadh. Watch the full video on YouTube.</p></div></a>
+    </div>
+  </section>
   <section class="sec" id="about"><div class="sec-k">About · アルバムについて</div><h2>Okinawa.. One Way…<small>沖縄…片道…</small></h2>
     <div class="about-grid"><div>
       <p>Okinawa.. One Way… is a journey through Japan as most of us actually meet it: through films, records, anime, toys and late-night internet rabbit holes. Every song is the soundtrack to a film that doesn’t exist, each from its own decade and genre, all sharing one cinematic universe.</p>
