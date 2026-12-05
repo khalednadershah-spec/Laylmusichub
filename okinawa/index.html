@@ -254,6 +254,28 @@ footer a{text-decoration:none}footer a:hover{color:var(--amber)}
 .lyrbox .none{color:#858d9b;font-size:11px;letter-spacing:.25em;text-transform:uppercase;text-align:center;padding:26px 0}
 @media (max-width:820px){.lyrbox{padding:0 12px 10px}.lyrbox .exp{right:20px;bottom:14px}}
 
+/* video mode: YouTube plays inside the boarding pass */
+.vscreen{display:none;background:var(--paper);padding:0 16px 12px}
+.fly.vmode .vscreen{display:block}
+.fly.vmode .lyrbox,.fly.vmode .route,.fly.vmode .ctrls,.fly.vmode .perr{display:none!important}
+.fly.vmode .main{grid-template-columns:64px minmax(0,1fr);align-items:center}
+.fly.vmode .art img{object-fit:cover}
+.vf{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;margin:0 auto;transition:width .3s}
+.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+.vsize{flex:none;font:inherit;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:8px 13px;min-height:36px;cursor:pointer}
+.vsize:hover{background:var(--hibiscus)}
+.vsize:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+.fly.vmode.big{width:min(1000px,calc(100vw - 36px),calc((100vh - 230px)*16/9 + 32px))}
+@media (max-width:820px){
+  .vscreen{padding:0 12px 10px}
+  .fly.vmode .main{grid-template-columns:52px minmax(0,1fr)}
+  .fly.vmode:not(.big) .vf{width:70%}
+  .fly.vmode.big{width:auto}
+  .fly.vmode.big .art{display:none}
+  .fly.vmode.big .main{grid-template-columns:minmax(0,1fr)}
+}
+
 /* magazine link */
 .mzlink{padding:60px 0 0}
 .mzcard{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;background:#0e2747;border:1px solid #1f3a60;border-radius:16px;padding:22px;text-decoration:none;color:#fff;max-width:820px;margin:0 auto}
@@ -617,6 +639,7 @@ if("IntersectionObserver" in window)new IntersectionObserver(function(es){es.for
         </div>
       </div>
       <div class="lyrbox" id="lyr" role="button" tabindex="0" aria-label="Expand lyrics"><div id="lyrin"></div><span class="exp" id="exp">Tap to expand</span></div>
+      <div class="vscreen" id="vscreen"><div class="vf" id="vf"></div><div class="vbar"><span>Now showing · 上映中</span><button class="vsize" id="vsize" type="button">⤢ Bigger screen</button></div></div>
       <div class="perr" id="perr" role="alert"><span id="perrtx">This flight couldn’t depart. Check your connection.</span><button type="button" id="retry">Retry</button></div>
       <aside class="stub">
         <div class="kv">
@@ -633,10 +656,10 @@ if("IntersectionObserver" in window)new IntersectionObserver(function(es){es.for
   </div>
   <button class="mini" id="mini" type="button" aria-label="Open the boarding pass player"><i>♪</i><span id="minitxt"></span></button>
 
-  <section class="sec" id="screens"><div class="sec-k">Now showing · 上映中</div><h2>In-flight entertainment<small>Watch on YouTube</small></h2>
+  <section class="sec" id="screens"><div class="sec-k">Now showing · 上映中</div><h2>In-flight entertainment<small>Plays right here on board</small></h2>
     <div class="screens">
-      <a class="scr" href="https://youtu.be/O_UZgX7uFZs" target="_blank" rel="noopener"><div class="ph"><img src="commercial-thumb.webp" alt="Okinawa.. One Way… album commercial: Lilac, Asmar, Yamm and Lattam holding the album, with a red DEC 6 tag" loading="lazy" width="1200" height="675"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></div><div class="t"><span class="k">LAY-L AIR · Album commercial</span><h3>Okinawa.. One Way…</h3><p>Fourteen songs, one flight, no return ticket. Watch the full commercial on YouTube.</p></div></a>
-      <a class="scr" href="https://youtu.be/1kEj7GG8tQ8" target="_blank" rel="noopener"><div class="ph"><img src="../platform2/hero-1200.webp" alt="صوت ثاني رصيف music video: the singer at a Riyadh Metro platform at sunset" loading="lazy" width="1200" height="675"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></div><div class="t"><span class="k">Official music video · Out now</span><h3 lang="ar" dir="rtl">صوت ثاني رصيف</h3><p>A voice on the platform at sunset in Riyadh. Watch the full video on YouTube.</p></div></a>
+      <a class="scr" href="https://youtu.be/O_UZgX7uFZs" target="_blank" rel="noopener" data-yt="O_UZgX7uFZs" data-title="Okinawa.. One Way…" data-flight="TV 1" data-len="3:34"><div class="ph"><img src="commercial-thumb.webp" alt="Okinawa.. One Way… album commercial: Lilac, Asmar, Yamm and Lattam holding the album, with a red DEC 6 tag" loading="lazy" width="1200" height="675"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></div><div class="t"><span class="k">LAY-L AIR · Album commercial</span><h3>Okinawa.. One Way…</h3><p>Fourteen songs, one flight, no return ticket. Press play to watch the full commercial.</p></div></a>
+      <a class="scr" href="https://youtu.be/1kEj7GG8tQ8" target="_blank" rel="noopener" data-yt="1kEj7GG8tQ8" data-title="صوت ثاني رصيف" data-ar="1" data-flight="TV 2" data-len="Full video"><div class="ph"><img src="../platform2/hero-1200.webp" alt="صوت ثاني رصيف music video: the singer at a Riyadh Metro platform at sunset" loading="lazy" width="1200" height="675"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></div><div class="t"><span class="k">Official music video · Out now</span><h3 lang="ar" dir="rtl">صوت ثاني رصيف</h3><p>A voice on the platform at sunset in Riyadh. Press play to watch the full video.</p></div></a>
     </div>
   </section>
   <section class="sec" id="about"><div class="sec-k">About · アルバムについて</div><h2>Okinawa.. One Way…<small>沖縄…片道…</small></h2>
@@ -820,7 +843,7 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
   var lastLoad = 0;
   function load(i, autoplay){
     var now = Date.now(); if (i === cur && now - lastLoad < 600) return; lastLoad = now;
-    cur = i; var t = TRACKS[i];
+    exitVideo(false); cur = i; var t = TRACKS[i];
     hideErr(); setBusy(true);
     audio.src = t.src; audio.load();
     document.getElementById("ptitle").textContent = t.name;
@@ -844,6 +867,7 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
   function stopVideos(except){
     document.querySelectorAll(".tz video").forEach(function(o){ if (o !== except && !o.paused) o.pause(); });
     var yt = document.querySelector("#vid iframe"); if (yt && except !== "yt") resetYT();
+    if (except !== "pass") exitVideo(true);
   }
   function safePlay(){
     stopVideos();
@@ -861,13 +885,36 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
   var fly = document.getElementById("fly"), lyr = document.getElementById("lyr"), lyrin = document.getElementById("lyrin");
   var mini = document.getElementById("mini"), lastFocus = null, LINES = [], curLine = -2;
   function openFly(){ if (!fly.classList.contains("open")){ lastFocus = document.activeElement; fly.classList.add("open"); } padPage(); mini.classList.remove("show"); }
-  function closeFly(){ fly.classList.remove("open"); padPage(); if (cur >= 0){ document.getElementById("minitxt").textContent = TRACKS[cur].id + " · " + TRACKS[cur].name; mini.classList.add("show"); } padPage(); if (lastFocus) lastFocus.focus({preventScroll:true}); }
+  function closeFly(){ exitVideo(true); fly.classList.remove("open"); padPage(); if (cur >= 0){ document.getElementById("minitxt").textContent = TRACKS[cur].id + " · " + TRACKS[cur].name; mini.classList.add("show"); } padPage(); if (lastFocus) lastFocus.focus({preventScroll:true}); }
   document.getElementById("xbtn").addEventListener("click", closeFly);
   function padPage(){ requestAnimationFrame(function(){ document.body.style.paddingBottom = fly.classList.contains("open") ? (fly.offsetHeight + 24) + "px" : (mini.classList.contains("show") ? "70px" : ""); }); }
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && fly.classList.contains("open")) closeFly(); });
   mini.addEventListener("click", openFly);
   function toggleBig(){ var big = fly.classList.toggle("big"); document.getElementById("exp").textContent = big ? "Tap to shrink" : "Tap to expand"; curLine = -2; lastSung = -1; renderLyrics(-1); syncLyrics(); padPage(); }
   lyr.addEventListener("click", toggleBig);
+  // in-flight movies: YouTube plays inside the pass, same expand/shrink as the lyrics, fullscreen from YouTube's own button
+  var vf = document.getElementById("vf"), vsize = document.getElementById("vsize"), ptitle = document.getElementById("ptitle");
+  function sizeLabel(){ vsize.textContent = fly.classList.contains("big") ? "⤡ Smaller screen" : "⤢ Bigger screen"; }
+  vsize.addEventListener("click", function(){ toggleBig(); sizeLabel(); });
+  function setStub(f, g, s2, t){ document.getElementById("sflight").textContent = f; document.getElementById("sgate").textContent = g; document.getElementById("sseat").textContent = s2; document.getElementById("stime").textContent = t; }
+  function exitVideo(restore){
+    if (!fly.classList.contains("vmode")) return;
+    vf.innerHTML = ""; fly.classList.remove("vmode"); ptitle.removeAttribute("lang"); ptitle.removeAttribute("dir");
+    if (restore && cur >= 0){ var t = TRACKS[cur]; ptitle.textContent = t.name; setStub(t.id, t.gate, t.seat, fmt(DUR[cur] || FULL[cur])); setArt(t); buildLyrics(cur); }
+  }
+  function playVideo(a){
+    var id = a.getAttribute("data-yt"), title = a.getAttribute("data-title");
+    if (!audio.paused) audio.pause(); stopVideos("pass");
+    ptitle.textContent = title;
+    if (a.hasAttribute("data-ar")){ ptitle.setAttribute("lang","ar"); ptitle.setAttribute("dir","rtl"); } else { ptitle.removeAttribute("lang"); ptitle.removeAttribute("dir"); }
+    setStub(a.getAttribute("data-flight"), "Screen", "Front row", a.getAttribute("data-len"));
+    art.innerHTML = '<img src="' + a.querySelector("img").getAttribute("src") + '" alt="">';
+    vf.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="' + title.replace(/"/g,"&quot;") + ' · LAY-L" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    fly.classList.add("vmode"); sizeLabel(); openFly();
+    say("Now showing: " + title); track("video_play", {video: id});
+  }
+  document.querySelectorAll(".scr[data-yt]").forEach(function(a){ a.addEventListener("click", function(e){
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); playVideo(a); }); });
   lyr.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); toggleBig(); } });
   function buildLyrics(i){
     var data = (window.OKA_LYRICS || [])[i] || [];
