@@ -339,6 +339,26 @@ footer a{text-decoration:none}footer a:hover{color:var(--amber)}
 .sitenav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}.sitenav::-webkit-scrollbar{display:none}
 .sitenav a{flex:none;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#cfd4dc;text-decoration:none;border:1px solid #2a3140;border-radius:999px;padding:7px 12px}
 .sitenav a:hover{border-color:var(--amber);color:var(--amber)}
+/* top highlight: new music video (Crickets) */
+.hl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,34px);margin:22px 0 0;padding:clamp(12px,1.6vw,16px);background:var(--board);border:1px solid #1f2430;border-radius:14px;color:#e7eaf0;text-decoration:none;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.03)}
+.hl-ph{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.hl-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hl-ph i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--hibiscus);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s}
+.hl-ph i svg{width:26px;height:26px;fill:#fff;margin-left:4px}
+.hl:hover .hl-ph i,.hl:focus-visible .hl-ph i{transform:translate(-50%,-50%) scale(1.08)}
+.hl-t{padding:4px 6px 6px}
+.hl-k{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--hibiscus)}
+.hl-k i{width:8px;height:8px;border-radius:50%;background:var(--hibiscus);flex:none;animation:blink 1s steps(2,start) infinite}
+.hl-ttl{display:block;font-family:var(--jp);font-weight:900;font-size:clamp(36px,5.2vw,60px);line-height:1;margin:12px 0 0;letter-spacing:-.01em;color:#fff}
+.hl-jp{display:block;font-family:var(--jp);font-weight:700;font-size:clamp(13px,1.5vw,16px);letter-spacing:.32em;color:var(--amber);margin:10px 0 14px}
+.hl-m{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8b93a1;margin:0 0 14px;line-height:1.7}
+.hl-m b{color:#e7eaf0;font-weight:700}
+.hl-b{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e7eaf0;border-bottom:1px solid rgba(255,178,46,.55)}
+.hl-b i{font-style:normal;color:var(--amber);transition:transform .2s}
+.hl:hover .hl-b{color:var(--amber)}.hl:hover .hl-b i{transform:translateX(4px)}
+.hl:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+@media (max-width:700px){.hl{grid-template-columns:1fr;gap:12px;margin-top:16px}.hl-t{padding:2px 4px 4px}.hl-jp{margin-bottom:10px}}
+@media (prefers-reduced-motion:reduce){.hl-k i{animation:none}}
 .screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:8px}
 .scr{display:block;background:var(--paper);color:var(--ink);border-radius:16px;overflow:hidden;text-decoration:none}
 .scr .ph{position:relative;aspect-ratio:16/9;background:#000}
@@ -564,6 +584,14 @@ dialog.land .x{position:absolute;top:10px;right:10px;width:40px;height:40px;bord
   </nav>
 
   <main id="main">
+  <!-- HIGHLIGHT: Crickets music video (temporary; remove this <a class="hl"> block to take it down) -->
+  <a class="hl" href="https://youtu.be/akyr4qu8mgI" target="_blank" rel="noopener" data-yt="akyr4qu8mgI" data-title="Crickets" data-flight="TV 3" data-len="Full video" aria-label="Play the new Crickets music video">
+    <div class="hl-ph"><img src="art-11.webp?v=3" alt="Crickets cover art: a row of slippers by an empty doorway at night" fetchpriority="high"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></div>
+    <div class="hl-t"><span class="hl-k"><i aria-hidden="true"></i>Now showing · 上映中</span>
+      <strong class="hl-ttl">Crickets</strong><span class="hl-jp" lang="ja">虫の音</span>
+      <p class="hl-m"><b>New music video · Out now</b><br>Flight LYL 008 · Gate 08</p>
+      <span class="hl-b">Watch it on board <i aria-hidden="true">→</i></span></div>
+  </a>
   <header class="hero">
     <p class="kicker">沖縄 ・ 片道</p>
     <h1 class="title" aria-label="Okinawa.. One Way…">
@@ -658,6 +686,7 @@ if("IntersectionObserver" in window)new IntersectionObserver(function(es){es.for
 
   <section class="sec" id="screens"><div class="sec-k">Now showing · 上映中</div><h2>In-flight entertainment<small>Plays right here on board</small></h2>
     <div class="screens">
+      <a class="scr" href="https://youtu.be/akyr4qu8mgI" target="_blank" rel="noopener" data-yt="akyr4qu8mgI" data-title="Crickets" data-flight="TV 3" data-len="Full video"><div class="ph"><img src="art-11.webp?v=3" alt="Crickets cover art: a row of slippers by an empty doorway at night" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></div><div class="t"><span class="k">Official music video · New</span><h3>Crickets</h3><p>Track 8, flight LYL 008. Press play to watch the full video.</p></div></a>
       <a class="scr" href="https://youtu.be/O_UZgX7uFZs" target="_blank" rel="noopener" data-yt="O_UZgX7uFZs" data-title="Okinawa.. One Way…" data-flight="TV 1" data-len="3:34"><div class="ph"><img src="commercial-thumb.webp" alt="Okinawa.. One Way… album commercial: Lilac, Asmar, Yamm and Lattam holding the album, with a red DEC 6 tag" loading="lazy" width="1200" height="675"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></div><div class="t"><span class="k">LAY-L AIR · Album commercial</span><h3>Okinawa.. One Way…</h3><p>Fourteen songs, one flight, no return ticket. Press play to watch the full commercial.</p></div></a>
       <a class="scr" href="https://youtu.be/1kEj7GG8tQ8" target="_blank" rel="noopener" data-yt="1kEj7GG8tQ8" data-title="صوت ثاني رصيف" data-ar="1" data-flight="TV 2" data-len="Full video"><div class="ph"><img src="../platform2/hero-1200.webp" alt="صوت ثاني رصيف music video: the singer at a Riyadh Metro platform at sunset" loading="lazy" width="1200" height="675"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></div><div class="t"><span class="k">Official music video · Out now</span><h3 lang="ar" dir="rtl">صوت ثاني رصيف</h3><p>A voice on the platform at sunset in Riyadh. Press play to watch the full video.</p></div></a>
     </div>
@@ -913,7 +942,7 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
     fly.classList.add("vmode"); sizeLabel(); openFly();
     say("Now showing: " + title); track("video_play", {video: id});
   }
-  document.querySelectorAll(".scr[data-yt]").forEach(function(a){ a.addEventListener("click", function(e){
+  document.querySelectorAll("a[data-yt]").forEach(function(a){ a.addEventListener("click", function(e){
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); playVideo(a); }); });
   lyr.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); toggleBig(); } });
   function buildLyrics(i){
