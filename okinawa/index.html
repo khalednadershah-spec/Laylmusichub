@@ -254,13 +254,41 @@ footer a{text-decoration:none}footer a:hover{color:var(--amber)}
 .lyrbox .none{color:#858d9b;font-size:11px;letter-spacing:.25em;text-transform:uppercase;text-align:center;padding:26px 0}
 @media (max-width:820px){.lyrbox{padding:0 12px 10px}.lyrbox .exp{right:20px;bottom:14px}}
 
+/* full songs: the band's official audio plays inside the pass; each song starts from YouTube's own play button */
+.sscreen{display:none;background:var(--paper);padding:0 16px 10px}
+.fly.smode .sscreen{display:block}
+.fly.vmode .sscreen{display:none!important}
+.fly.smode:not(.vmode) .art{display:none}
+.fly.smode:not(.vmode) .main{grid-template-columns:minmax(0,1fr)}
+.sscreen .yt{position:relative;width:100%;aspect-ratio:16/9;min-height:210px;background:#000 center/contain no-repeat;border-radius:8px;overflow:hidden;transition:box-shadow .3s}
+.sscreen .yt iframe,.sscreen #ytp{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:7px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--ink2)}
+.sbar a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sbar a:hover{color:var(--hibiscus)}
+.sbar a:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.sscreen.nudge .yt{box-shadow:0 0 0 3px var(--amber),0 0 26px rgba(255,178,46,.6)}
+.sscreen.nudge #shint{color:#8a5a08}
+.fly.smode .pass{max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow:auto}
+@media (max-width:820px){.sscreen{padding:0 12px 8px}.fly.smode .pass{max-height:calc(100dvh - 16px)}}
+.cxp{display:none;position:absolute;top:10px;right:48px;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid #c9b996;background:var(--paper);color:var(--ink);font:inherit;font-size:15px;line-height:1;cursor:pointer;z-index:3;place-items:center}
+.cxp:hover{background:var(--paper2)}
+.xbtn:focus-visible,.cxp:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.fly.compact .cxp{display:grid}
+.fly.compact .ptop,.fly.compact .route,.fly.compact .ctrls,.fly.compact .lyrbox,.fly.compact .stub,.fly.compact .perr,.fly.compact .sbar{display:none!important}
+.fly.compact .main{padding:14px 96px 10px 14px}
+.fly.compact .head{padding-right:0}
+.fly.compact .ptitle{font-size:15px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fly.compact .sscreen{padding:0 12px 12px;border-radius:0 0 16px 16px}
+@media (min-width:821px){.fly.compact{width:min(400px,calc(100vw - 36px))}}
+html.ovl .fly.compact{bottom:calc(64px + env(safe-area-inset-bottom))}
+
 /* video mode: YouTube plays inside the boarding pass */
 .vscreen{display:none;background:var(--paper);padding:0 16px 12px}
 .fly.vmode .vscreen{display:block}
 .fly.vmode .lyrbox,.fly.vmode .route,.fly.vmode .ctrls,.fly.vmode .perr{display:none!important}
 .fly.vmode .main{grid-template-columns:64px minmax(0,1fr);align-items:center}
 .fly.vmode .art img{object-fit:cover}
-.vf{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;margin:0 auto;transition:width .3s}
+.vf{position:relative;width:100%;aspect-ratio:16/9;min-height:210px;background:#000;border-radius:8px;overflow:hidden;margin:0 auto;transition:width .3s}
 .vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);font-weight:700}
 .vsize{flex:none;font:inherit;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:8px 13px;min-height:36px;cursor:pointer}
@@ -270,7 +298,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--amber)}
 @media (max-width:820px){
   .vscreen{padding:0 12px 10px}
   .fly.vmode .main{grid-template-columns:52px minmax(0,1fr)}
-  .fly.vmode:not(.big) .vf{width:70%}
+  .vsize{display:none}   /* on phones the screen already takes the full width (YouTube's minimum is 200x200); fullscreen is YouTube's own button */
   .fly.vmode.big{width:auto}
   .fly.vmode.big .art{display:none}
   .fly.vmode.big .main{grid-template-columns:minmax(0,1fr)}
@@ -644,6 +672,7 @@ if("IntersectionObserver" in window)new IntersectionObserver(function(es){es.for
   </section>
   <div class="fly" id="fly" role="region" aria-label="Boarding pass player">
     <button class="xbtn" id="xbtn" aria-label="Minimise player">⌄</button>
+    <button class="cxp" id="cxp" type="button" aria-label="Show the full boarding pass">⌃</button>
     <article class="pass" id="pass">
       <div class="main">
         <div class="art" id="art"></div>
@@ -666,6 +695,7 @@ if("IntersectionObserver" in window)new IntersectionObserver(function(es){es.for
           </div>
         </div>
       </div>
+      <div class="sscreen" id="sscreen"><div class="yt"><div id="ytp"></div></div><div class="sbar"><span id="shint">Press ▶ on the screen to start</span><a id="ytopen" href="https://youtube.com/playlist?list=PLASXWwXVswGY" target="_blank" rel="noopener">Open on YouTube ↗</a></div></div>
       <div class="lyrbox" id="lyr" role="button" tabindex="0" aria-label="Expand lyrics"><div id="lyrin"></div><span class="exp" id="exp">Tap to expand</span></div>
       <div class="vscreen" id="vscreen"><div class="vf" id="vf"></div><div class="vbar"><span>Now showing · 上映中</span><button class="vsize" id="vsize" type="button">⤢ Bigger screen</button></div></div>
       <div class="perr" id="perr" role="alert"><span id="perrtx">This flight couldn’t depart. Check your connection.</span><button type="button" id="retry">Retry</button></div>
@@ -794,10 +824,14 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
     {id:"LYL 014", title:"VOODOO DOLL (BONUS TRACK)", name:"Voodoo Doll (Bonus Track)", src:"preview/14.m4a?v=1", art:"art-12.webp?v=3", kanji:"藁人形", gate:"14", seat:"14V", from:"Bonus flight", bonus:true}
   ];
   var TBA = {};
-  // full song lengths for the departure board; the player itself streams 30-second previews
+  // full song lengths; songs play in full from the official audio on YouTube, with the 30-second previews as the fallback
   var FULL = [124.6, 249.2, 205.6, 223.6, 244.0, 284.0, 192.0, 183.2, 243.6, 200.8, 183.2, 189.4, 246.8, 253.5];
   var PV = [21.0, 60.0, 39.8, 34.8, 12.5, 57.5, 47.2, 22.5, 46.8, 50.3, 25.5, 39.8, 66.0, 69.6]; // preview start in the full song (s)
   var DUR = FULL.map(function(){ return 30; });
+  // official audio on YouTube, in album order, and the full-album playlist
+  var YTID = ["LXPdyPvNeSM","45E0BIn2kCw","bHIGo7YIZIY","DWIowEUObqg","Dmg9d2YMXwk","Iph08P7Z0dg","vbIaA8iQlCI","JpBx4nTPOPg","tNB951KIwzc","IlVzfZzOtkA","XEQ8CO1lxMc","j9RFPmADwho","mRdHQFXk93Y","XmDZCHJ-DhY"];
+  var YT_LIST = "PLASXWwXVswGY";
+  var YTOFF = [0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // seconds of lead-in before the song starts in each YouTube upload
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.:…()";
   function fmt(s){ s = Math.max(0, Math.floor(s||0)); return Math.floor(s/60) + ":" + ("0"+(s%60)).slice(-2); }
@@ -831,7 +865,7 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
   TRACKS.forEach(function(t, i){
     var b = document.createElement("button");
     b.className = "row"; b.type = "button";
-    b.setAttribute("aria-label", "Play a 30-second preview of " + t.name + ", " + fmt(FULL[i]));
+    b.setAttribute("aria-label", "Play " + t.name + ", " + fmt(FULL[i]));
     b.innerHTML = '<span class="fl"></span><span class="cells tt"></span><span class="tp" aria-hidden="true"></span><span class="tm">'+fmt(FULL[i])+'</span><span class="gt">'+t.gate+'</span><span class="rm"><i></i><span>'+(t.bonus?'Bonus':'Boarding')+'</span></span><span class="go" aria-hidden="true">▶ Board</span>';
     if (t.bonus) b.classList.add("bonus");
     if (TBA[t.id]){ var d = document.createElement("div"); d.className = "row tba"; d.setAttribute("aria-hidden","true");
@@ -852,7 +886,109 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
   });
 
   // player
-  var audio = document.getElementById("audio"), cur = -1;
+  var cur = -1;
+  // Songs play in full from YouTube inside the pass. The visitor starts each song with YouTube's own play button,
+  // so every play counts as a view (YouTube does not count plays a page starts by itself). After that the pass
+  // controls pause, resume and seek. If YouTube can't load, or a song can't play there, its 30-second preview plays instead.
+  var audio = (function(){
+    var el = document.getElementById("audio"), L = {}, api = {};
+    var ytp = null, ytState = "idle", st = -1, vid = null, started = false, bad = {}, idx = -1, poll = null, lastRaw = 0, lastStamp = 0, lastOut = 0, seekAt = 0, seekGoal = 0, meta = false;
+    var screen = document.getElementById("sscreen"), hintEl = document.getElementById("shint"), openA = document.getElementById("ytopen");
+    function emit(t){ (L[t] || []).slice().forEach(function(f){ try { f.call(api, {type: t, target: api}); } catch(e){ console.error("[LAY-L]", e); } }); }
+    ["play","pause","ended","timeupdate","loadedmetadata","playing","waiting","canplay","error","seeked"].forEach(function(t){ el.addEventListener(t, function(){ if (!api.full) emit(t); }); });
+    function useYT(){ return ytState !== "failed" && idx >= 0 && !bad[idx]; }
+    function stopPoll(){ if (poll){ clearInterval(poll); poll = null; } }
+    function startPoll(){ stopPoll(); poll = setInterval(function(){ emit("timeupdate"); }, 250); }
+    function rawTime(){ try { return (ytp && ytp.getCurrentTime && ytp.getCurrentTime()) || 0; } catch(e){ return 0; } }
+    function frameTitle(){ try { if (ytp && ytp.getIframe && idx >= 0) ytp.getIframe().setAttribute("title", TRACKS[idx].name + " · LAY-L, official audio"); } catch(e){} }
+    function nudge(){
+      screen.classList.remove("nudge"); void screen.offsetWidth; screen.classList.add("nudge"); hintEl.textContent = "Press ▶ on the screen to start";
+      var box = document.getElementById("pass"), r = screen.getBoundingClientRect(), b = box.getBoundingClientRect();
+      if (box.scrollHeight > box.clientHeight && (r.top < b.top || r.bottom > b.bottom)) box.scrollTop += r.top - b.top - 8;
+      if (idx >= 0) say("Press play on the YouTube screen to start " + TRACKS[idx].name);
+    }
+    function fallback(why){
+      console.warn("[LAY-L] full song unavailable, playing the preview instead:", why);
+      if (idx >= 0) bad[idx] = 1; stopPoll(); started = false; st = -1;
+      try { if (ytp && ytp.stopVideo) ytp.stopVideo(); } catch(e){}
+      if (idx >= 0){ el.src = TRACKS[idx].src; el.load(); }
+      if (api.onmode) api.onmode();
+    }
+    function loadAPI(){
+      if (ytState !== "idle") return; ytState = "loading";
+      var to = setTimeout(function(){ if (ytState === "loading"){ ytState = "failed"; fallback("YouTube took too long"); } }, 10000);
+      var before = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function(){
+        if (before) try { before(); } catch(e){}
+        if (ytState === "failed") return;
+        ytp = new YT.Player("ytp", { videoId: vid || YTID[0], width: "100%", height: "100%",
+          playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin },
+          events: {
+            onReady: function(){ clearTimeout(to); ytState = "ready"; frameTitle();
+              if (vid && api.full) ytp.cueVideoById(vid); emit("loadedmetadata"); emit("canplay"); },
+            onStateChange: function(e){ st = e.data;
+              if (st === 1){ started = true; screen.classList.remove("nudge"); hintEl.textContent = "Now playing · official audio";
+                lastRaw = rawTime(); lastStamp = performance.now(); emit("play"); emit("playing"); if (!meta){ meta = true; emit("loadedmetadata"); } startPoll(); }
+              else if (st === 2){ stopPoll(); emit("pause"); emit("canplay"); }
+              else if (st === 3){ emit("waiting"); }
+              else if (st === 0){ stopPoll(); var was = idx; emit("pause"); emit("ended");
+                // last song of the album: show it ready again instead of YouTube's end screen
+                if (idx === was && ytp && api.full){ started = false; meta = false; hintEl.textContent = "Press ▶ on the screen to start"; try { ytp.cueVideoById(vid); } catch(err){} } }
+              else if (st === 5){ emit("loadedmetadata"); emit("canplay"); } },
+            onError: function(e){ fallback("YouTube error " + (e && e.data)); } } });
+      };
+      var sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.async = true;
+      sc.onerror = function(){ clearTimeout(to); ytState = "failed"; fallback("YouTube could not load"); };
+      document.head.appendChild(sc);
+    }
+    api.addEventListener = function(t, f){ (L[t] = L[t] || []).push(f); };
+    api.removeEventListener = function(t, f){ L[t] = (L[t] || []).filter(function(g){ return g !== f; }); };
+    api.setTrack = function(i){
+      var wasFull = api.full, wasPlaying = !api.paused;
+      idx = i; started = false; meta = false; st = -1; stopPoll(); lastRaw = 0; lastOut = 0; seekAt = 0;
+      if (useYT()){
+        vid = YTID[i]; openA.href = "https://www.youtube.com/watch?v=" + vid + "&list=" + YT_LIST;
+        try { if (!el.paused) el.pause(); } catch(e){}
+        hintEl.textContent = "Press ▶ on the screen to start"; screen.classList.remove("nudge");
+        if (ytState === "ready"){ ytp.cueVideoById(vid); frameTitle(); } else loadAPI();
+      } else { el.src = TRACKS[i].src; el.load(); }
+      if (wasPlaying && (wasFull || api.full)) emit("pause");
+    };
+    api.play = function(){
+      if (!api.full) return el.play();
+      if (ytState === "ready" && started){ try { ytp.playVideo(); } catch(e){} } else nudge();
+      return Promise.resolve();
+    };
+    api.pause = function(){ if (!api.full) return el.pause(); if (ytp && (st === 1 || st === 3)) try { ytp.pauseVideo(); } catch(e){} };
+    api.load = function(){ if (!api.full) return el.load(); if (ytState === "ready" && vid){ started = false; meta = false; ytp.cueVideoById(vid); } else loadAPI(); };
+    api.getAttribute = function(n){ return api.full ? (n === "src" ? vid : null) : el.getAttribute(n); };
+    Object.defineProperties(api, {
+      full: { get: function(){ return useYT(); } },
+      paused: { get: function(){ return api.full ? !(st === 1 || st === 3) : el.paused; } },
+      ended: { get: function(){ return api.full ? st === 0 : el.ended; } },
+      error: { get: function(){ return api.full ? null : el.error; } },
+      playbackRate: { get: function(){ return api.full ? 1 : el.playbackRate; } },
+      currentSrc: { get: function(){ return api.full ? "youtube:" + vid : el.currentSrc; } },
+      duration: { get: function(){ if (!api.full) return el.duration; var d = 0; try { d = ytp && ytp.getDuration ? ytp.getDuration() : 0; } catch(e){} return d > 0 ? d : FULL[idx]; } },
+      currentTime: {
+        // YouTube reports the time a few times a second: smooth it between reports, never step backwards while playing, hold a seek until YouTube catches up
+        get: function(){ if (!api.full) return el.currentTime;
+          var t = rawTime(), now = performance.now(), v;
+          if (seekAt && now - seekAt < 1500 && Math.abs(t - seekGoal) > 1.5) v = seekGoal + (st === 1 ? (now - seekAt) / 1000 : 0);
+          else { seekAt = 0; if (t !== lastRaw){ lastRaw = t; lastStamp = now; }
+            v = st === 1 ? lastRaw + Math.min(1, (now - lastStamp) / 1000) : lastRaw;
+            if (st === 1 && v < lastOut && lastOut - v < 0.35) v = lastOut; }
+          var d = api.duration; if (d > 0 && v > d) v = d;
+          lastOut = v; return v; },
+        set: function(v){ if (!api.full){ el.currentTime = v; return; }
+          if (!(ytState === "ready" && started)){ nudge(); return; }
+          v = Math.max(0, v); try { ytp.seekTo(v, true); } catch(e){}
+          seekAt = performance.now(); seekGoal = v; lastOut = v; lastRaw = v; lastStamp = seekAt;
+          setTimeout(function(){ emit("seeked"); emit("timeupdate"); }, 60); } }
+    });
+    openA.addEventListener("click", function(){ api.pause(); });
+    return api;
+  })();
   window.LAYL_pauseSong = function(){ if (!audio.paused) audio.pause(); };
   audio.addEventListener("pause", function(){ if (window.LAYL_songStopped) LAYL_songStopped(); });
   var pass = document.getElementById("pass"), hint = document.getElementById("hint");
@@ -874,14 +1010,14 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
     var now = Date.now(); if (i === cur && now - lastLoad < 600) return; lastLoad = now;
     exitVideo(false); cur = i; var t = TRACKS[i];
     hideErr(); setBusy(true);
-    audio.src = t.src; audio.load();
+    audio.setTrack(i); fly.classList.toggle("smode", audio.full);
     document.getElementById("ptitle").textContent = t.name;
-    document.getElementById("from").textContent = t.from + " · 30-sec preview";
+    document.getElementById("from").textContent = t.from + (audio.full ? " · Full song" : " · 30-sec preview");
     document.getElementById("sflight").textContent = t.id;
     document.getElementById("sgate").textContent = t.gate;
     document.getElementById("sseat").textContent = t.seat;
     document.getElementById("stime").textContent = fmt(FULL[i]);
-    document.getElementById("dur").textContent = fmt(DUR[i]);
+    document.getElementById("dur").textContent = fmt(audio.full ? FULL[i] : DUR[i]);
     setArt(t);
     buildLyrics(i); openFly();
     rows.forEach(function(r, k){
@@ -889,8 +1025,9 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
       r.querySelector(".rm span").textContent = k===i ? "Now playing" : (r.classList.contains("done") ? "Departed" : (r.classList.contains("bonus") ? "Bonus" : "Boarding"));
     });
     progress(0);
-    say("Now boarding: " + t.name + ", 30-second preview");
-    if (autoplay) safePlay(); else setBusy(false);
+    say("Now boarding: " + t.name + (audio.full ? ". Press play on the screen to start the full song." : ", 30-second preview"));
+    if (autoplay) safePlay(); if (!autoplay || audio.full) setBusy(false);
+    document.querySelector("#sscreen .yt").style.backgroundImage = 'url("' + t.art + '")';
   }
   // one sound at a time: stop every video before the music plays
   function stopVideos(except){
@@ -913,11 +1050,20 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
   // lyrics
   var fly = document.getElementById("fly"), lyr = document.getElementById("lyr"), lyrin = document.getElementById("lyrin");
   var mini = document.getElementById("mini"), lastFocus = null, LINES = [], curLine = -2;
-  function openFly(){ if (!fly.classList.contains("open")){ lastFocus = document.activeElement; fly.classList.add("open"); } padPage(); mini.classList.remove("show"); }
-  function closeFly(){ exitVideo(true); fly.classList.remove("open"); padPage(); if (cur >= 0){ document.getElementById("minitxt").textContent = TRACKS[cur].id + " · " + TRACKS[cur].name; mini.classList.add("show"); } padPage(); if (lastFocus) lastFocus.focus({preventScroll:true}); }
-  document.getElementById("xbtn").addEventListener("click", closeFly);
+  var xbtn = document.getElementById("xbtn"), cxp = document.getElementById("cxp");
+  function setX(){ var c = fly.classList.contains("compact"); xbtn.textContent = c ? "×" : "⌄"; xbtn.setAttribute("aria-label", c ? "Close the player (the song pauses)" : "Minimise player"); }
+  function openFly(){ if (!fly.classList.contains("open")){ lastFocus = document.activeElement; fly.classList.add("open"); } fly.classList.remove("compact"); setX(); padPage(); mini.classList.remove("show"); }
+  // a full song only plays while YouTube's screen is on show, so minimising a playing song shrinks the pass to its screen instead of hiding it
+  function shrinkFly(){
+    if (!(audio.full && !audio.paused && fly.classList.contains("open") && !fly.classList.contains("vmode"))) return false;
+    fly.classList.add("compact"); setX(); padPage(); say("Player made smaller. The song keeps playing. Close it with the cross."); return true;
+  }
+  function minimise(){ if (fly.classList.contains("compact") || !shrinkFly()) closeFly(); }
+  cxp.addEventListener("click", openFly);
+  function closeFly(){ if (audio.full && !audio.paused) audio.pause(); fly.classList.remove("compact"); setX(); exitVideo(true); fly.classList.remove("open"); padPage(); if (cur >= 0){ document.getElementById("minitxt").textContent = TRACKS[cur].id + " · " + TRACKS[cur].name; mini.classList.add("show"); } padPage(); if (lastFocus) lastFocus.focus({preventScroll:true}); }
+  xbtn.addEventListener("click", minimise);
   function padPage(){ requestAnimationFrame(function(){ document.body.style.paddingBottom = fly.classList.contains("open") ? (fly.offsetHeight + 24) + "px" : (mini.classList.contains("show") ? "70px" : ""); }); }
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && fly.classList.contains("open")) closeFly(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && fly.classList.contains("open")) minimise(); });
   mini.addEventListener("click", openFly);
   function toggleBig(){ var big = fly.classList.toggle("big"); document.getElementById("exp").textContent = big ? "Tap to shrink" : "Tap to expand"; curLine = -2; lastSung = -1; renderLyrics(-1); syncLyrics(); padPage(); }
   lyr.addEventListener("click", toggleBig);
@@ -929,7 +1075,7 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
   function exitVideo(restore){
     if (!fly.classList.contains("vmode")) return;
     vf.innerHTML = ""; fly.classList.remove("vmode"); ptitle.removeAttribute("lang"); ptitle.removeAttribute("dir");
-    if (restore && cur >= 0){ var t = TRACKS[cur]; ptitle.textContent = t.name; setStub(t.id, t.gate, t.seat, fmt(DUR[cur] || FULL[cur])); setArt(t); buildLyrics(cur); }
+    if (restore && cur >= 0){ var t = TRACKS[cur]; ptitle.textContent = t.name; setStub(t.id, t.gate, t.seat, fmt(FULL[cur])); setArt(t); buildLyrics(cur); }
   }
   function playVideo(a){
     var id = a.getAttribute("data-yt"), title = a.getAttribute("data-title");
@@ -938,7 +1084,7 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
     if (a.hasAttribute("data-ar")){ ptitle.setAttribute("lang","ar"); ptitle.setAttribute("dir","rtl"); } else { ptitle.removeAttribute("lang"); ptitle.removeAttribute("dir"); }
     setStub(a.getAttribute("data-flight"), "Screen", "Front row", a.getAttribute("data-len"));
     art.innerHTML = '<img src="' + a.querySelector("img").getAttribute("src") + '" alt="">';
-    vf.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="' + title.replace(/"/g,"&quot;") + ' · LAY-L" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    vf.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?rel=0&playsinline=1" title="' + title.replace(/"/g,"&quot;") + ' · LAY-L" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     fly.classList.add("vmode"); sizeLabel(); openFly();
     say("Now showing: " + title); track("video_play", {video: id});
   }
@@ -947,8 +1093,8 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
   lyr.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); toggleBig(); } });
   function buildLyrics(i){
     var data = (window.OKA_LYRICS || [])[i] || [];
-    var o = PV[i] || 0;
-    LINES = data.filter(function(L){ return L[1] > o + 0.3 && L[0] < o + 30; })
+    var whole = audio.full, o = whole ? -(YTOFF[i] || 0) : (PV[i] || 0);
+    LINES = data.filter(function(L){ return whole || (L[1] > o + 0.3 && L[0] < o + 30); })
       .map(function(L){ return {t:L[0]-o, e:L[1]-o, w:L[2].map(function(w){ return [w[0], w[1]-o]; })}; }); curLine = -2;
     if (!LINES.length){ lyrin.innerHTML = '<div class="none">Lyrics boarding soon</div>'; return; }
     renderLyrics(-1);
@@ -981,6 +1127,11 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
   audio.addEventListener("seeked", function(){ curLine = -2; syncLyrics(); });
   window.addEventListener("resize", function(){ curLine = -2; syncLyrics(); padPage(); });
 
+  audio.onmode = function(){ if (cur < 0) return; var t = TRACKS[cur];
+    fly.classList.toggle("smode", audio.full);
+    document.getElementById("from").textContent = t.from + (audio.full ? " · Full song" : " · 30-sec preview");
+    document.getElementById("dur").textContent = fmt(audio.full ? FULL[cur] : DUR[cur]);
+    buildLyrics(cur); setBusy(false); padPage(); };
   function toggle(){ if (cur < 0) return load(0, true); if (audio.error) return document.getElementById("retry").click(); audio.paused ? safePlay() : audio.pause(); }
   function progress(p){
     p = Math.max(0, Math.min(1, p||0));
@@ -995,7 +1146,8 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
   audio.addEventListener("waiting", function(){ setBusy(true); });
   audio.addEventListener("playing", function(){ setBusy(false); hideErr(); if (!started[cur]){ started[cur] = 1; track("play_start", {track: TRACKS[cur].name}); } });
   audio.addEventListener("canplay", function(){ if (audio.paused) setBusy(false); });
-  audio.addEventListener("loadedmetadata", function(){ if (!isFinite(audio.duration)) return; DUR[cur] = audio.duration;
+  audio.addEventListener("loadedmetadata", function(){ if (!isFinite(audio.duration) || !(audio.duration > 0)) return;
+    if (!audio.full){ DUR[cur] = audio.duration; document.getElementById("dur").textContent = fmt(audio.duration); msPos(); return; }
     document.getElementById("dur").textContent = fmt(audio.duration); document.getElementById("stime").textContent = fmt(audio.duration);
     if (rows[cur]) rows[cur].querySelector(".tm").textContent = fmt(audio.duration); msPos(); });
   audio.addEventListener("play", function(){ if (window.LAYL_heroQuiet) LAYL_heroQuiet(); stopVideos(); playIcon.innerHTML = PAUSE; playBtn.setAttribute("aria-label","Pause"); if (rows[cur]) rows[cur].querySelector(".rm span").textContent = "Now playing"; });
@@ -1019,7 +1171,8 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
   audio.addEventListener("ended", function(){
     track("play_complete", {track: TRACKS[cur].name});
     rows[cur].classList.add("done"); rows[cur].querySelector(".rm span").textContent = "Departed";
-    if (cur < TRACKS.length-1) load(cur+1, true); else { progress(1); playIcon.innerHTML = PLAY; }
+    var small = fly.classList.contains("compact");
+    if (cur < TRACKS.length-1){ load(cur+1, true); if (small && audio.full){ fly.classList.add("compact"); setX(); padPage(); } } else { progress(1); playIcon.innerHTML = PLAY; }
   });
   function seekFrom(e){
     var r = path.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX);
@@ -1063,7 +1216,7 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
     ovf.title = page === "magazine.html" ? "LAY-L AIR in-flight magazine" : "LAY-L lyrics";
     if (!ovl.classList.contains("show")){ ovlY = scrollY; ovlFrom = document.activeElement; }
     ovl.classList.add("show"); document.documentElement.style.overflow = "hidden"; document.documentElement.classList.add("ovl"); bgInert(true);
-    if (fly.classList.contains("open")) closeFly();
+    if (fly.classList.contains("open") && !shrinkFly()) closeFly();
     setTimeout(function(){ try { ovf.focus(); } catch(e){} }, 50);
     track(page === "magazine.html" ? "magazine_open" : "lyrics_open", {});
   }
@@ -1082,7 +1235,8 @@ if (window.LAYL_CONFIG.goatcounter){ var gs = document.createElement("script"); 
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && ovl.classList.contains("show")) shutOvl(); });
   addEventListener("message", function(e){ if (e.origin !== location.origin) return; var d = e.data || {};
     if (d.t === "play" && TRACKS[d.i]){ if (cur === d.i){ if (audio.paused) safePlay(); } else load(d.i, true);
-      closeFly(); setTimeout(function(){ if (audio.paused) openFly(); }, 900); }
+      if (audio.full){ if (audio.paused) openFly(); }   // full songs start from YouTube's own play button, so keep the pass in view
+      else { closeFly(); setTimeout(function(){ if (audio.paused) openFly(); }, 900); } }
     if (d.t === "close") shutOvl(d.h && /^#[\w-]+$/.test(d.h) ? d.h : null);
     if (d.t === "pos" && ovl.classList.contains("show") && typeof d.p === "string" && OKP.test(d.p)){ ovlPage = d.p.split("#")[0]; try { history.replaceState({ovl:d.p}, "", "?open=" + encodeURIComponent(d.p)); } catch(err){} } });
   addEventListener("popstate", function(){ var o = new URLSearchParams(location.search).get("open");
