@@ -15,21 +15,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LAY-L — I Guess the Fortune Teller Was Right…">
 <meta name="twitter:image" content="https://lay-l.com/brand/og-fortune-teller.jpg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="icon" href="brand/favicon-gold.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon-gold-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon-gold.png">
 <meta name="theme-color" content="#101013">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#101013}
-a{color:inherit}a:hover{color:#F52B7B}
+a{color:inherit}a:hover{color:#9A62D4}
 @keyframes layl-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .layl-marquee{animation:layl-marquee 84s linear infinite}
 .layl-card{transition:transform .25s ease, box-shadow .25s ease}
 .layl-card:hover{transform:translateY(-6px) rotate(-0.6deg);box-shadow:0 14px 0 -6px #101013}
-.layl-card:focus-visible{outline:3px solid #F52B7B;outline-offset:4px}
-.layl-btn:hover{background:#F52B7B !important;color:#101013 !important;border-color:#F52B7B !important}
+.layl-card:focus-visible{outline:3px solid #9A62D4;outline-offset:4px}
+.layl-btn:hover{background:#9A62D4 !important;color:#101013 !important;border-color:#9A62D4 !important}
 .layl-strip{scroll-snap-type:x mandatory}
 .layl-strip > figure{scroll-snap-align:start}
 @keyframes layl-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -45,19 +45,19 @@ a{color:inherit}a:hover{color:#F52B7B}
 #kNext{font-size:13px;line-height:1.4;color:#6E6E73;min-height:1.4em}
 #kLine span{color:#77777C;transition:color .12s linear}
 #kLine span.on{color:#F9D9A6}
-#kLine span.now{color:#F52B7B}
-#kLine.gap{color:#ABD33F;font-style:italic;font-weight:400}
+#kLine span.now{color:#BE95EA}
+#kLine.gap{color:#D9A86C;font-style:italic;font-weight:400}
 @media (max-width:600px){#kLine{font-size:18px;white-space:normal;max-height:2.6em}#kNext{display:none}}
 @media (prefers-reduced-motion:reduce){#kLine span{transition:none}}
 </style>
 <style>
-#lyPanel{position:fixed;left:16px;right:16px;top:16px;bottom:var(--nowbar-h,150px);z-index:9;max-width:980px;margin:0 auto;background:#101013;color:#F9D9A6;border:2px solid #ABD33F;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+#lyPanel{position:fixed;left:16px;right:16px;top:16px;bottom:var(--nowbar-h,150px);z-index:9;max-width:980px;margin:0 auto;background:#101013;color:#F9D9A6;border:2px solid #D9A86C;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;box-shadow:0 20px 60px rgba(0,0,0,.55)}
 .lyp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #2A2A2D}
 .lyp-head>div{display:flex;flex-direction:column;gap:2px;min-width:0}
-.lyp-k{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#ABD33F}
+.lyp-k{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#D9A86C}
 .lyp-t{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:700;font-size:22px}
 .lyp-x{cursor:pointer;background:transparent;color:#F9D9A6;border:2px solid #F9D9A6;border-radius:999px;padding:8px 16px;font:700 13px 'Inter Tight',system-ui,sans-serif}
-.lyp-x:hover{background:#F52B7B;border-color:#F52B7B;color:#101013}
+.lyp-x:hover{background:#9A62D4;border-color:#9A62D4;color:#101013}
 .lyp-body{flex:1;overflow-y:auto;padding:30vh 22px;text-align:center;scroll-behavior:smooth;overscroll-behavior:contain}
 .lyp-body p{margin:0;padding:5px 0;font-family:'Bodoni Moda',serif;font-weight:700;font-size:clamp(20px,3vw,30px);line-height:1.3;color:#4E4E53;cursor:pointer;transition:color .2s}
 .lyp-body p.gapb{margin-top:26px}
@@ -66,17 +66,17 @@ a{color:inherit}a:hover{color:#F52B7B}
 .lyp-body p.past{color:#8A8A8F}
 .lyp-body p.cur{color:#77777C}
 .lyp-body p.cur span.on{color:#F9D9A6}
-.lyp-body p.cur span.now{color:#F52B7B}
+.lyp-body p.cur span.now{color:#BE95EA}
 .lyp-body p:hover{color:#BFBFC4}
 .lyp-full{display:block;text-align:center;padding:10px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#8C8C90;border-top:1px solid #2A2A2D;text-decoration:none}
-#nowLyrics[aria-expanded="true"]{background:#ABD33F !important;color:#101013 !important}
+#nowLyrics[aria-expanded="true"]{background:#D9A86C !important;color:#101013 !important}
 @media (max-width:600px){#lyPanel{left:8px;right:8px;top:8px}.lyp-body{padding:22vh 14px}}
 @media (prefers-reduced-motion:reduce){.lyp-body{scroll-behavior:auto}}
 </style>
 <style>
 /* --- hero --- */
 .ball-sound{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);z-index:2;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(249,217,166,.7);background:rgba(16,16,19,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#F9D9A6;font:700 13px 'Inter Tight',system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase}
-.ball-sound:hover,.ball-sound[aria-pressed="true"]{background:#ABD33F;color:#101013;border-color:#ABD33F}
+.ball-sound:hover,.ball-sound[aria-pressed="true"]{background:#D9A86C;color:#101013;border-color:#D9A86C}
 .ball-sound .w1,.ball-sound .w2{opacity:.35}
 .ball-sound[aria-pressed="true"] .w1,.ball-sound[aria-pressed="true"] .w2{opacity:1;animation:wave 1.2s ease-in-out infinite}
 .ball-sound[aria-pressed="true"] .w2{animation-delay:.2s}
@@ -99,10 +99,10 @@ a{color:inherit}a:hover{color:#F52B7B}
 .mq-track:hover,.mq-track:focus-within{animation-play-state:paused}
 .mq-run{line-height:1;text-box:trim-both cap alphabetic;display:flex;align-items:baseline}
 .mq-l{all:unset;line-height:1;cursor:pointer;padding:0 6px;border-radius:6px;font:inherit;transition:background .15s,color .15s}
-.mq-l:hover,.mq-l:focus-visible{background:#101013;color:#ABD33F}
-.mq-l.on{color:#F52B7B}
+.mq-l:hover,.mq-l:focus-visible{background:#101013;color:#D9A86C}
+.mq-l.on{color:#5E2E96}
 .mq-s{padding:0 18px}
-.mq-hint{position:absolute;right:0;top:0;bottom:0;z-index:2;display:flex;align-items:center;padding:0 18px 0 36px;font:700 11px 'Inter Tight',system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,rgba(171,211,63,0),#ABD33F 30%);pointer-events:none}
+.mq-hint{position:absolute;right:0;top:0;bottom:0;z-index:2;display:flex;align-items:center;padding:0 18px 0 36px;font:700 11px 'Inter Tight',system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,rgba(217,168,108,0),#D9A86C 30%);pointer-events:none}
 @media (max-width:700px){.mq-track{font-size:24px !important;padding:18px 0 22px !important}.mq-hint{display:none}}
 /* --- draw --- */
 .draw-wrap{perspective:1400px}
@@ -147,16 +147,16 @@ a{color:inherit}a:hover{color:#F52B7B}
  .spread-card span{font-size:10px !important;letter-spacing:1px !important}
 }
 @media (prefers-reduced-motion:reduce){.spread-card,#drawnCard{transition:none}}
-/* --- band: staggered editorial --- */
-.band-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;align-items:start}
-.member{position:relative;display:flex;flex-direction:column;gap:14px}
-.member:nth-child(even){margin-top:120px}
-.member img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:6px;transition:transform .4s cubic-bezier(.3,.7,.3,1)}
+/* --- band: four tarot cards on one table (equal heights, each card keeps its own shape) --- */
+.band-grid{display:flex;gap:28px;align-items:flex-start}
+.member{position:relative;display:flex;flex-direction:column;gap:12px;flex:var(--ar) 1 0;min-width:0}
+.member:nth-child(even){margin-top:96px}
+.member img{width:100%;height:auto;aspect-ratio:var(--ar);display:block;border-radius:8px;box-shadow:0 30px 50px -28px rgba(0,0,0,.95);transition:transform .4s cubic-bezier(.3,.7,.3,1)}
 .member:hover img{transform:rotate(var(--r,-1.5deg)) scale(1.02)}
-.member-name{margin:-.62em 0 0 -.06em;position:relative;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:800;font-size:clamp(56px,6.2vw,96px);line-height:1;letter-spacing:-2px;color:#F9D9A6;text-shadow:0 2px 0 #101013,0 0 24px rgba(16,16,19,.85)}
-.member-arc{position:absolute;top:14px;left:-12px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:#101013;padding:12px 6px;border-radius:4px}
+.member-name{margin:10px 0 0 -.04em;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:800;font-size:clamp(48px,4.6vw,72px);line-height:1;letter-spacing:-1.5px;color:#F9D9A6}
 .member-role{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
-@media (max-width:1000px){.band-grid{grid-template-columns:1fr 1fr;gap:36px 18px}.member:nth-child(even){margin-top:64px}.member-name{font-size:52px}}
+@media (max-width:1000px){.band-grid{flex-wrap:wrap;gap:48px 18px}.member{flex:0 0 calc(50% - 9px)}.member:nth-child(even){margin-top:56px}.member-name{font-size:44px}}
+@media (max-width:560px){.member-name{font-size:36px;letter-spacing:-1px}.member-role{font-size:11px;letter-spacing:1.5px}.member p{font-size:14px !important}}
 /* --- footer: spirit board signup --- */
 .board-wrap{max-width:1360px;margin:0 auto;padding:96px 32px 40px;position:relative}
 .board{position:relative;height:300px;margin-bottom:-24px;user-select:none}
@@ -166,29 +166,29 @@ a{color:inherit}a:hover{color:#F52B7B}
 .b-yes,.b-no{top:12%;font-size:clamp(18px,2vw,28px);font-style:italic;letter-spacing:2px;text-transform:uppercase}
 .b-yes{left:6%}.b-no{left:94%}
 .b-bye{left:50%;top:84%;font-size:clamp(16px,1.6vw,22px);letter-spacing:6px;text-transform:uppercase;display:none}
-.board .lit{opacity:1;color:#ABD33F;text-shadow:0 0 18px rgba(171,211,63,.6)}
+.board .lit{opacity:1;color:#D9A86C;text-shadow:0 0 18px rgba(217,168,108,.6)}
 .planchette{position:absolute;width:clamp(70px,8vw,110px);left:50%;top:60%;transform:translate(-50%,-38%) rotate(var(--pr,0deg));transition:left .55s cubic-bezier(.4,.1,.2,1),top .55s cubic-bezier(.4,.1,.2,1),transform .55s;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6));pointer-events:none}
 .signup{position:relative;z-index:2;max-width:640px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
 .signup-h{margin:0;font-family:'Bodoni Moda',serif;font-weight:600;font-size:clamp(38px,4.6vw,60px);line-height:1;letter-spacing:-1px}
 .signup-l{font-size:15px;max-width:440px;line-height:1.5}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;width:100%}
 .signup-row input[type=email]{flex:1 1 220px;min-height:52px;padding:0 20px;border-radius:999px;border:2px solid #F9D9A6;background:rgba(16,16,19,.85);color:#F9D9A6;font-size:16px;font-family:inherit;box-sizing:border-box}
-.signup-row button{cursor:pointer;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid #ABD33F;background:#ABD33F;color:#101013;font-weight:700;font-size:15px;font-family:inherit}
+.signup-row button{cursor:pointer;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid #D9A86C;background:#D9A86C;color:#101013;font-weight:700;font-size:15px;font-family:inherit}
 .signup-row button[disabled]{opacity:.6;cursor:wait}
 .signup-msg{margin:0;min-height:1.4em;font-size:14px}
-.signup-msg.ok{color:#ABD33F}.signup-msg.err{color:#F52B7B}
+.signup-msg.ok{color:#D9A86C}.signup-msg.err{color:#E46A4E}
 .hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;opacity:0}
 .foot-col{display:flex;flex-direction:column;gap:12px;font-size:15px}
 .foot-col a{text-decoration:none}
-.foot-k{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#ABD33F}
+.foot-k{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#D9A86C}
 @media (max-width:700px){.board-wrap{padding:56px 16px 32px}.board{height:200px;margin-bottom:-6px}.b-letters span{font-size:17px}.b-yes,.b-no{font-size:14px}}
 @media (max-width:700px){.shop-grid{grid-template-columns:1fr 1fr !important;gap:14px !important}.shop-grid>div>div:last-child{padding:12px !important}.shop-grid>div>div:last-child>span:nth-child(2){font-size:17px !important}.shop-grid>div>div:last-child>span:nth-child(3){font-size:13px !important}.shop-grid .layl-btn{padding:8px 14px !important;font-size:12px !important}.member-arc{font-size:9px;letter-spacing:2px;padding:8px 4px}}
 /* --- notify dialog --- */
-.ndlg{border:2px solid #ABD33F;border-radius:16px;background:#101013;color:#F9D9A6;padding:28px;max-width:440px;width:calc(100% - 32px);box-sizing:border-box;font-family:'Inter Tight',system-ui,sans-serif}
+.ndlg{border:2px solid #D9A86C;border-radius:16px;background:#101013;color:#F9D9A6;padding:28px;max-width:440px;width:calc(100% - 32px);box-sizing:border-box;font-family:'Inter Tight',system-ui,sans-serif}
 .ndlg::backdrop{background:rgba(16,16,19,.7);backdrop-filter:blur(3px)}
 .ndlg-x-f{position:absolute;top:10px;right:12px;margin:0}
 .ndlg-x{cursor:pointer;background:none;border:0;color:#F9D9A6;font-size:28px;line-height:1}
-.ndlg-k{margin:0;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#ABD33F}
+.ndlg-k{margin:0;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#D9A86C}
 .ndlg-h{margin:8px 0 6px;font-family:'Bodoni Moda',serif;font-style:italic;font-size:30px;line-height:1.1}
 .ndlg-p{margin:0 0 18px;font-size:15px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){.planchette,.member img,.b-letters span{transition:none}.ball-sound .w1,.ball-sound .w2{animation:none}}
@@ -201,22 +201,22 @@ a{color:inherit}a:hover{color:#F52B7B}
 #nowbar{bottom:calc(16px + env(safe-area-inset-bottom)) !important}
 #lyPanel{top:calc(16px + env(safe-area-inset-top))}
 @media (max-width:700px){.site-logo img{height:36px}#lyPanel{top:calc(8px + env(safe-area-inset-top))}}
-:focus-visible{outline:3px solid #F52B7B;outline-offset:3px}
+:focus-visible{outline:3px solid #9A62D4;outline-offset:3px}
 </style>
 <style>
 /* --- gallery: 1998 magazine spread --- */
 .gallery{padding:96px 0 72px;color:#F9D9A6;overflow:hidden}
 .g-head{max-width:1360px;margin:0 auto;padding:0 32px 36px;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:28px}
 .g-head h2{margin:0;font-family:'Bodoni Moda',serif;font-weight:600;font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:-1px}
-.g-head h2 span{font-style:italic;color:#ABD33F}
+.g-head h2 span{font-style:italic;color:#D9A86C}
 .g-dek{margin:0;max-width:340px;justify-self:end;font-size:14px;line-height:1.5;color:#CFC3AA}
 .g-ctrl{display:flex;gap:8px}
 .g-btn{cursor:pointer;width:52px;height:52px;border-radius:50%;border:2px solid #F9D9A6;background:transparent;color:#F9D9A6;font-size:20px;font-family:inherit}
-.g-btn:hover{background:#F52B7B;border-color:#F52B7B;color:#101013}
+.g-btn:hover{background:#9A62D4;border-color:#9A62D4;color:#101013}
 .g-strip{--sh:clamp(420px,62vh,620px);display:flex;align-items:stretch;gap:44px;height:var(--sh);overflow-x:auto;overflow-y:hidden;padding:0 max(32px,calc((100vw - 1360px)/2 + 32px));scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .g-strip::-webkit-scrollbar{display:none}
 .g-strip.drag{cursor:grabbing;scroll-snap-type:none}
-.g-strip:focus-visible{outline:3px solid #F52B7B;outline-offset:-3px}
+.g-strip:focus-visible{outline:3px solid #9A62D4;outline-offset:-3px}
 .g-it{margin:0;flex:0 0 auto;display:flex;flex-direction:column;gap:10px;scroll-snap-align:center;position:relative}
 .g-it:not(.g-vcap){width:min-content}
 .g-it img{display:block;height:var(--h);width:auto;max-width:none;border-radius:2px;user-select:none;-webkit-user-drag:none}
@@ -224,21 +224,21 @@ a{color:inherit}a:hover{color:#F52B7B}
 .g-vcap.g-xl,.g-vcap.g-l,.g-vcap.g-m,.g-vcap.g-s{--h:calc(var(--sh) * .74)}
 .g-start{align-self:flex-start}.g-center{align-self:center}.g-end{align-self:flex-end}
 .g-it figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-top:1px solid #3A3A3D;padding-top:8px;max-width:100%}
-.g-no{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:2px;color:#F52B7B}
+.g-no{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:2px;color:#BE95EA}
 .g-t{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:700;font-size:20px;line-height:1.1}
 .g-m{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9E937C;width:100%}
-.g-play{all:unset;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ABD33F;padding:2px 0}
-.g-play:hover,.g-play:focus-visible{color:#F52B7B;text-decoration:underline}
+.g-play{all:unset;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#D9A86C;padding:2px 0}
+.g-play:hover,.g-play:focus-visible{color:#BE95EA;text-decoration:underline}
 .g-vcap{flex-direction:row;align-items:flex-end}
 .g-vcap figcaption{writing-mode:vertical-rl;transform:rotate(180deg);border-top:0;border-left:1px solid #3A3A3D;padding:0 8px 0 0;max-height:var(--h);flex-wrap:nowrap}
 .g-vcap .g-m{width:auto}
 .g-note{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:0 4px}
-.g-big{font-family:'Bodoni Moda',serif;font-weight:800;font-style:italic;font-size:clamp(160px,22vh,260px);line-height:.8;color:#F52B7B;letter-spacing:-6px}
-.g-big-o{color:transparent;-webkit-text-stroke:2px #ABD33F}
+.g-big{font-family:'Bodoni Moda',serif;font-weight:800;font-style:italic;font-size:clamp(160px,22vh,260px);line-height:.8;color:#9A62D4;letter-spacing:-6px}
+.g-big-o{color:transparent;-webkit-text-stroke:2px #D9A86C}
 .g-vert{writing-mode:vertical-rl;font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#CFC3AA;max-height:420px}
 .g-vert-l{transform:rotate(180deg)}
 .g-progress{max-width:1296px;margin:28px auto 0;height:2px;background:#2A2A2D;position:relative}
-.g-progress span{position:absolute;left:0;top:0;bottom:0;width:10%;background:#ABD33F;transition:width .15s linear}
+.g-progress span{position:absolute;left:0;top:0;bottom:0;width:10%;background:#D9A86C;transition:width .15s linear}
 @media (max-width:700px){
  .gallery{padding:64px 0 48px}
  .g-head{grid-template-columns:1fr auto;padding:0 16px 24px;gap:16px}
@@ -256,7 +256,7 @@ a{color:inherit}a:hover{color:#F52B7B}
 .hero-art img{display:block;width:100%;height:auto}
 @media (max-width:700px){.hero-art{width:calc(100vw - 72px) !important;padding:0 !important}}
 .shop-img{cursor:zoom-in;display:block;width:100%;height:100%;padding:0;border:0;background:none}
-.shop-img:focus-visible{outline:3px solid #F52B7B;outline-offset:-3px}
+.shop-img:focus-visible{outline:3px solid #9A62D4;outline-offset:-3px}
 .zdlg{border:0;padding:0;background:transparent;max-width:min(92vw,720px);max-height:92vh;overflow:visible}
 .zdlg::backdrop{background:rgba(16,16,19,.88)}
 .zdlg img{display:block;max-width:100%;max-height:84vh;width:auto;height:auto;border-radius:10px;margin:0 auto}
@@ -265,20 +265,20 @@ a{color:inherit}a:hover{color:#F52B7B}
 </style>
 <style>
 /* --- shop banner --- */
-.shopban{position:relative;overflow:hidden;background:#F52B7B;color:#101013;border-top:2px solid #101013;border-bottom:2px solid #101013}
-.shopban-ghost{position:absolute;left:-2vw;bottom:-.18em;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:800;font-size:clamp(180px,30vw,460px);line-height:1;color:transparent;-webkit-text-stroke:2px #101013;opacity:.22;pointer-events:none;user-select:none}
+.shopban{position:relative;overflow:hidden;background:#43246E;color:#F9D9A6;border-top:2px solid #101013;border-bottom:2px solid #101013}
+.shopban-ghost{position:absolute;left:-2vw;bottom:-.18em;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:800;font-size:clamp(180px,30vw,460px);line-height:1;color:transparent;-webkit-text-stroke:2px #BE95EA;opacity:.22;pointer-events:none;user-select:none}
 .shopban-in{position:relative;max-width:1360px;margin:0 auto;padding:96px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
-.shopban-k{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.shopban-k{margin:0 0 12px;color:#D9A86C;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
 .shopban h2{margin:0;font-family:'Bodoni Moda',serif;font-weight:700;font-size:clamp(46px,5.4vw,84px);line-height:.92;letter-spacing:-2px}
-.shopban h2 em{display:block;color:#F9D9A6;-webkit-text-stroke:1.5px #101013;margin-left:.6em}
+.shopban h2 em{display:block;color:#D9A86C;-webkit-text-stroke:0;margin-left:.6em}
 .shopban-p{margin:22px 0 28px;max-width:430px;font-size:17px;line-height:1.5}
-.shopban-btn{cursor:pointer;font:700 16px 'Inter Tight',system-ui,sans-serif;background:#101013;color:#F9D9A6;border:2px solid #101013;border-radius:999px;padding:18px 30px;box-shadow:6px 6px 0 #ABD33F;transition:transform .2s,box-shadow .2s}
-.shopban-btn:hover,.shopban-btn:focus-visible{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #ABD33F}
-.shopban-btn span{color:#ABD33F;margin-left:6px}
+.shopban-btn{cursor:pointer;font:700 16px 'Inter Tight',system-ui,sans-serif;background:#101013;color:#F9D9A6;border:2px solid #101013;border-radius:999px;padding:18px 30px;box-shadow:6px 6px 0 #D9A86C;transition:transform .2s,box-shadow .2s}
+.shopban-btn:hover,.shopban-btn:focus-visible{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #D9A86C}
+.shopban-btn span{color:#D9A86C;margin-left:6px}
 .shopban-fan{all:unset;cursor:pointer;position:relative;display:block;height:clamp(300px,34vw,440px)}
 .shopban-fan img{position:absolute;left:50%;bottom:4%;height:auto;width:clamp(130px,14vw,200px);aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:3px solid #101013;box-shadow:0 14px 26px rgba(16,16,19,.35);transform-origin:50% 140%;transform:translateX(-50%) rotate(calc((var(--i) - 2) * 11deg));transition:transform .45s cubic-bezier(.3,.7,.3,1)}
 .shopban-fan:hover img,.shopban-fan:focus-visible img{transform:translateX(-50%) rotate(calc((var(--i) - 2) * 17deg)) translateY(-14px)}
-.shopban-fan:focus-visible{outline:3px solid #101013;outline-offset:6px;border-radius:12px}
+.shopban-fan:focus-visible{outline:3px solid #D9A86C;outline-offset:6px;border-radius:12px}
 @media (max-width:800px){.shopban-in{grid-template-columns:1fr;padding:28px 16px 48px;gap:4px}.shopban-fan{height:232px;order:-1;margin-bottom:18px}.shopban-fan img{width:118px;bottom:6%}.shopban h2 em{margin-left:.4em}}
 /* --- shop dialog --- */
 .shopdlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0 max(16px,calc((100vw - 1360px)/2 + 32px)) 48px;border:0;background:#101013;color:#F9D9A6;box-sizing:border-box;overflow-y:auto;font-family:'Inter Tight',system-ui,sans-serif}
@@ -288,7 +288,7 @@ a{color:inherit}a:hover{color:#F52B7B}
 .shopdlg-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:calc(20px + env(safe-area-inset-top)) 0 18px;margin-bottom:24px;background:#101013;border-bottom:1px solid #3A3A3D}
 .shopdlg-head h2{margin:0;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:700;font-size:clamp(34px,4vw,56px);line-height:1}
 .shopdlg-x{white-space:nowrap;cursor:pointer;font:700 14px 'Inter Tight',system-ui,sans-serif;background:transparent;color:#F9D9A6;border:2px solid #F9D9A6;border-radius:999px;padding:10px 18px}
-.shopdlg-x:hover{background:#F52B7B;border-color:#F52B7B;color:#101013}
+.shopdlg-x:hover{background:#9A62D4;border-color:#9A62D4;color:#101013}
 @media (prefers-reduced-motion:reduce){.shopdlg[open]{animation:none}.shopban-fan img,.shopban-btn{transition:none}}
 </style>
 </head>
@@ -321,7 +321,7 @@ a{color:inherit}a:hover{color:#F52B7B}
 <button type="button" data-act="toggleSound" aria-pressed="false" id="soundBtn" class="ball-sound" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M19 5a10 10 0 0 1 0 14"/></svg><span id="soundLabel">Sound on</span></button>
 </div>
 </div>
-<p class="hero-kick" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #ABD33F;">LAY-L · The new album</p>
+<p class="hero-kick" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #D9A86C;">LAY-L · The new album</p>
 <h1 class="hero-title hero-art"><img src="brand/album-title-2027-cream.png" width="869" height="492" alt="I Guess the Fortune Teller Was Right…" fetchpriority="high"></h1>
 <div class="hero-btns" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 8px;">
 <a href="#reading" class="layl-btn" style="text-decoration: none; background: #F9D9A6; color: #101013; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 2px solid #F9D9A6;">Draw a card</a>
@@ -330,7 +330,7 @@ a{color:inherit}a:hover{color:#F52B7B}
 </div>
 </section>
 
-<div class="mq" role="region" aria-label="Lyrics from the album. Tap one to hear it." style="background: #ABD33F; color: #101013; overflow: hidden; border-top: 2px solid #101013; border-bottom: 2px solid #101013; position: relative;">
+<div class="mq" role="region" aria-label="Lyrics from the album. Tap one to hear it." style="background: #D9A86C; color: #101013; overflow: hidden; border-top: 2px solid #101013; border-bottom: 2px solid #101013; position: relative;">
 <span class="mq-hint" aria-hidden="true">Tap a lyric ▸ hear it</span>
 <div class="layl-marquee mq-track" style="display: flex; width: max-content; padding: 18px 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 30px; white-space: nowrap;">
 <span class="mq-run"><button type="button" class="mq-l" data-lyric="Boo! (Not you!)" data-song="0" data-at="60.52">Boo! (Not you!)</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="It’s alive!" data-song="1" data-at="139.48">It’s alive!</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="We crash on purpose then pretend it’s the moon" data-song="6" data-at="57.81">We crash on purpose then pretend it’s the moon</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Bon appétit" data-song="2" data-at="194.35">Bon appétit</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Thought we were chosen family" data-song="7" data-at="17.09">Thought we were chosen family</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Funny how you love me when I’m nonchalant-y" data-song="4" data-at="61.0">Funny how you love me when I’m nonchalant-y</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="If it points to no" data-song="5" data-at="81.98">If it points to no</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="I showed up in my birthday suit" data-song="8" data-at="92.14">I showed up in my birthday suit</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="This is just your self-protection" data-song="9" data-at="65.45">This is just your self-protection</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Why are you behaving like this, nana?" data-song="10" data-at="1.01">Why are you behaving like this, nana?</button><span class="mq-s" aria-hidden="true">✦</span></span>
@@ -341,14 +341,14 @@ a{color:inherit}a:hover{color:#F52B7B}
 <section id="reading" style="background: #101013; color: #F9D9A6; overflow: hidden;">
 <div style="max-width: 1360px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 72px;">
 <div class="draw-wrap" style="flex: 0 1 300px; margin: 0 auto;">
-<img id="drawnCard" src="" alt="" style="width: 100%; aspect-ratio: 600 / 1289; object-fit: contain; display: block; filter: drop-shadow(12px 12px 0 #F52B7B);">
+<img id="drawnCard" src="" alt="" style="width: 100%; aspect-ratio: 600 / 1289; object-fit: contain; display: block; filter: drop-shadow(12px 12px 0 #9A62D4);">
 </div>
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 24px;">
-<p id="drawKick" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #ABD33F;">The crystal ball says</p>
+<p id="drawKick" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #D9A86C;">The crystal ball says</p>
 <p style="margin: 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 600; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -1px;">“<span id="drawnLine"></span>”</p>
 <p style="margin: 0; font-size: 16px;"><span id="drawnMeta"></span></p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px;">
-<button type="button" data-act="playDrawn" class="layl-btn" style="cursor: pointer; background: #ABD33F; color: #101013; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 2px solid #ABD33F; font-family: inherit;">Play this song</button>
+<button type="button" data-act="playDrawn" class="layl-btn" style="cursor: pointer; background: #D9A86C; color: #101013; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 2px solid #D9A86C; font-family: inherit;">Play this song</button>
 <button type="button" data-act="draw" class="layl-btn" style="cursor: pointer; background: transparent; color: #F9D9A6; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 2px solid #F9D9A6; font-family: inherit;">Draw another card</button>
 </div>
 </div>
@@ -374,7 +374,7 @@ a{color:inherit}a:hover{color:#F52B7B}
 <section id="band" style="background: #101013; border-top: 1px solid #2A2A2D;">
 <div style="max-width: 1360px; margin: 0 auto; padding: 112px 32px;">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 56px;">
-<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: clamp(44px, 5vw, 72px); line-height: 1; letter-spacing: -1px;">Four readers. <span style="font-style: italic; color: #ABD33F;">One table.</span></h2>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: clamp(44px, 5vw, 72px); line-height: 1; letter-spacing: -1px;">Four readers. <span style="font-style: italic; color: #D9A86C;">One table.</span></h2>
 </div>
 <div class="band-grid">
 <div id="members"></div>
@@ -408,7 +408,7 @@ a{color:inherit}a:hover{color:#F52B7B}
 <div class="g-progress" aria-hidden="true"><span id="gBar"></span></div>
 </section>
 
-<section id="videos" style="background: #ABD33F; color: #101013;">
+<section id="videos" style="background: #D9A86C; color: #101013;">
 <div style="max-width: 1360px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px;">
 <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;">Watch</p>
@@ -442,10 +442,10 @@ a{color:inherit}a:hover{color:#F52B7B}
 <span class="b-yes" data-k="YES">Yes</span><span class="b-no" data-k="NO">No</span>
 <div class="b-letters" id="bLetters"></div>
 <span class="b-bye" data-k="BYE">Goodbye</span>
-<img src="icons2-planchette.webp" alt="" class="planchette" id="planchette">
+<img src="icons2-planchette-v.webp" alt="" class="planchette" id="planchette">
 </div>
 <form id="signupForm" class="signup" action="https://formspree.io/f/" method="POST" novalidate>
-<h2 class="signup-h">Get your reading <span style="font-style: italic; color: #ABD33F;">first.</span></h2>
+<h2 class="signup-h">Get your reading <span style="font-style: italic; color: #D9A86C;">first.</span></h2>
 <label for="email" class="signup-l">The album and every single, the day they land. Type your email and watch the board.</label>
 <div class="signup-row">
 <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
@@ -476,13 +476,13 @@ a{color:inherit}a:hover{color:#F52B7B}
 </div>
 </div>
 <div style="max-width: 1360px; margin: 0 auto; padding: 24px 32px 40px; border-top: 1px solid #2A2A2D; font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
-<span class="foot-brand"><img src="brand/layl-logo-pink.svg" alt="LAY-L" width="130" height="57"><span>© 2027 QAUS Productions</span></span>
+<span class="foot-brand"><img src="brand/layl-logo-gold.svg" alt="LAY-L" width="130" height="57"><span>© 2027 QAUS Productions</span></span>
 </div>
 </footer>
 
 <dialog id="shopDlg" class="shopdlg" aria-labelledby="shopDlgH">
 <div class="shopdlg-head">
-<div><p class="shopban-k" style="color:#F52B7B">The shop · coming 2027</p><h2 id="shopDlgH">The curiosity shop</h2></div>
+<div><p class="shopban-k" style="color:#BE95EA">The shop · coming 2027</p><h2 id="shopDlgH">The curiosity shop</h2></div>
 <form method="dialog" style="margin:0"><button class="shopdlg-x" aria-label="Close the shop">Close ×</button></form>
 </div>
 <div class="shop-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px;">
@@ -511,17 +511,17 @@ a{color:inherit}a:hover{color:#F52B7B}
 <div id="lypBody" class="lyp-body"></div>
 <a id="lypFull" href="lyrics.html" target="_blank" rel="noopener" class="lyp-full">Open the full lyrics page in a new tab</a>
 </div>
-<div id="nowbar" hidden role="region" aria-label="Now playing" style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10; max-width: 980px; margin: 0 auto; background: #101013; color: #F9D9A6; border: 2px solid #ABD33F; border-radius: 16px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; box-sizing: border-box;">
+<div id="nowbar" hidden role="region" aria-label="Now playing" style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10; max-width: 980px; margin: 0 auto; background: #101013; color: #F9D9A6; border: 2px solid #D9A86C; border-radius: 16px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; box-sizing: border-box;">
 <div id="karaoke" aria-hidden="true" hidden><p id="kLine"></p><p id="kNext"></p></div>
 <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-wrap: nowrap; align-items: center; gap: 14px;">
 <img id="nowObj" src="" alt="" style="flex: 0 0 72px; width: 72px; height: 72px; object-fit: contain; display: block; margin: -20px 0 -8px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));">
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
-<span style="font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #ABD33F;">Now playing · <span id="nowNum"></span></span>
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #D9A86C;">Now playing · <span id="nowNum"></span></span>
 <span style="font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 700; font-size: 20px; line-height: 1.15;" id="nowTitle"></span>
 </div>
 </div>
 <audio id="player" controls aria-label="Now playing" style="flex: 1 1 260px; height: 40px; color-scheme: dark;"></audio>
-<a id="nowLyrics" href="lyrics.html" data-act="lyrics" role="button" aria-expanded="false" aria-controls="lyPanel" class="layl-btn" style="text-decoration: none; background: transparent; color: #ABD33F; border: 2px solid #ABD33F; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 13px;">Lyrics</a>
+<a id="nowLyrics" href="lyrics.html" data-act="lyrics" role="button" aria-expanded="false" aria-controls="lyPanel" class="layl-btn" style="text-decoration: none; background: transparent; color: #D9A86C; border: 2px solid #D9A86C; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 13px;">Lyrics</a>
 <button type="button" data-act="next" class="layl-btn" style="cursor: pointer; background: transparent; color: #F9D9A6; border: 2px solid #F9D9A6; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 13px; font-family: inherit;">Next card</button>
 </div>
 
@@ -529,7 +529,7 @@ a{color:inherit}a:hover{color:#F52B7B}
 </div>
 
 <script>
-const MAP={"c0c6ced60fdc14cd375ceea6a59b1d29": "site2-cover.jpg", "2dfc50861c7efcaa3151fe5dfa99174a": "band-ball3.webp", "7f8d313d94b859eb3256e17336150b65": "v1-ball-loop4.mp4", "a59b1ddb6d52042662069449ae99fcd5": "v1-poster4.jpg", "ae011844041852d42edfefb2d380ba98": "vid-album-teaser-30.mp4", "31ebe0ac2732509023d119609b4029c3": "vid-teaser-poster.jpg", "387d6d9883b3f1b3e0e9748f8edc8cfe": "posters-p-voodoo.jpg", "3bf8f09092183e4c2b6afb71195923c4": "posters-p-boo.jpg", "fc7dcc50eccf873c18c4f312dcb9a948": "port-lilac_1536x2048.jpg", "2e262753e8336227d6246ed24823443d": "port-asmar_1536x2048.jpg", "0e89cd1ce10a794e8f268718cf4a19f0": "port-yamm_1536x2048.jpg", "19831b338b929d3a304159659cdb5bd8": "port-lattam_1536x2048.jpg", "e4ce63d7e0b62c23d48e7fc2ee0ddf17": "icons2-ghosts.webp", "0741205406c263acb0cf16107055318d": "icons2-mask2.webp", "97f7fb528741f904e90554df10191832": "icons2-frog.webp", "97be3ab33c0f2fc8c57d7de809fa0570": "icons2-computer.webp", "5dad0d60d102df047c1d9adb2420ea3f": "icons2-gram1.webp", "984c24b2b3305504ae27a2d09ce08e86": "icons2-moon.webp", "c971c929b20cd8d1d84187037000cc13": "icons2-planchette.webp", "c152115921b5498fb72ef41521587f31": "icons-scalpel.webp", "79120e2ec3a54e42522d07f7d6cfa987": "icons2-jar.webp", "d19c8dd29e66f2322e8c3206c278cd18": "icons2-planet.webp", "aa93056e6f94a8e7a32a9018465a966b": "icons2-doll.webp", "f9bbac44a97688f01ac57ad8432a1149": "icons2-eye.webp", "677480e32081c6149699f2318d308d53": "icons2-feather.webp", "dfe91f82b6a4c5f12f5326915e212fa0": "icons2-heart.webp", "f6fffcf5739245ddbd6513af13ca3922": "site3-boo.jpg", "9a1c1211245a335ae3e6e9fbb2ef604c": "site3-costume.jpg", "d376dafadc3eb6b6300aed8b33985509": "site3-frog.jpg", "2d7d2f9e783b3d6ee19a72ecd54687d9": "site3-auntie.jpg", "77a68842a1f87809285d2d9f2e7e7734": "site3-why.jpg", "c0b34eea2e3996deaf470e828e364c7e": "site3-moon.jpg", "20b3deecaaed5709abef72726dbaf965": "site3-soboard.jpg", "752154adc9a463960df974056eaaeee0": "site3-autopsy.jpg", "f03d241439d071073b6b45ccbcb86deb": "site3-crickets.jpg", "8e13fc4b50f593a5777564486c67a625": "site3-sadturn.jpg", "def08b95880ccae29b7acddca955d47f": "site3-voodoo.jpg", "df59be32ab6f132ae48e421ff69431dc": "site3-selfprot.jpg", "7204e1d57fdbbf4e0148377dea153d2a": "site3-birdie.jpg", "0773c2e30db2ef6eacb466a7fd6ba091": "site3-frankenstein.jpg", "520ab19cc1094280158fb19abf7fcdc3": "m4-boo.mp4", "4550d5f5ca96f2b81f32def40e477bb5": "m4-costume-party.mp4", "23838ded4766aac56b8b4e221c2a4222": "m4-frog-in-a-prince-suit.mp4", "536d07bba4ba22ceb2e0aa4833ef575a": "m4-auntie-ai.mp4", "00c5f4028ec3c9b722cda8eb781e861d": "m4-why-are-you-behaving-like-this.mp4", "d253ece9d74b44f300103b45746c804f": "m4-blame-the-moon.mp4", "03b20abd8607040887a59507e7bc9b33": "m4-so-board.mp4", "eff3dba88f78fa8916946d07fb7079cb": "m4-friendship-autopsy.mp4", "72374fdf834d10aca01b937092032a60": "m4-crickets.mp4", "0e0f6c09ca534acbfaad4f0179c33bd9": "m4-sadturn.mp4", "ed10dfcb6c2f502a12790638150dad9f": "m4-voodoo-doll.mp4", "8cf0f0f297cc09b8490b4d26d89dc61b": "m4-self-protection.mp4", "2cf91c64f310d9ef11ec3e9a0388a31e": "m4-bye-bye-birdie.mp4", "0550f5182fe318c862e224ea773cea97": "m4-frankenstein.mp4", "a75fb43c56b34630a3b6272dc806ef34": "shop-doll.jpg", "f407ee513dbc1f6ba591d0d391a7e204": "shop-keychain.jpg", "6a592f4933d556ebd10c955a3cc2370c": "shop-soboard.jpg", "8621d20095a2e2d8fc729fc63738f976": "shop-earring.jpg", "56392f2488d867d177c44e0b796bbd02": "shop-potion.jpg", "8aecd74a7a76e91b684eb098a6454af6": "shop-cap.jpg", "2f7f56b08496dd621a47512159de88a9": "shop-bandana.jpg", "acb5a598ed4c808cf3db0387b2c27cd2": "shop-tote.jpg", "da571eb8610262bb9f896a7c43348c94": "shop-bracelet.jpg", "ea5178696c01b77a246654b605ba8cf0": "shop-pins.jpg", "0c86b813b92148d268209b8efd38a252": "shop-lamp.jpg", "fd76773b3c93fb0ff90681f22c1989a5": "shop-vinyl.jpg", "f46c7f0614490a41e791f7ef283c296d": "shop-tees.jpg", "197e5b10279a6ec8e836926ce07164dc": "shop-mug.jpg", "25dbcd655ef4a62c731d58f2206265c7": "deck2-card01.webp", "06d47dfb2964442109d5987f605c1f02": "deck2-card02.webp", "85fe138f8b061afe8c4a425061cffabc": "deck2-card03.webp", "d23394cf0398bdeac55db00682774f1e": "deck2-card04.webp", "9621ba4e03aaf19c011008d1ea992742": "deck2-card05.webp", "561dc3ec486994e3a0eaa3dd2f0ae422": "deck2-card06.webp", "430d57f871473c3133f254bac37e1972": "deck2-card07.webp", "56978c2c954684f010a84125ec9cb05a": "deck2-card08.webp", "7033a04929681fb77cfd44ec3426d08d": "deck2-card09.webp", "5640e0af19223680783a2caf130889c7": "deck2-card10.webp", "f939f03a749d46cf9c18e075babfa3f4": "deck2-card11.webp", "83c01f1dc8b23349dc1513d6c0702c6d": "deck2-card12.webp", "a96d7d10f958628e73458b6d5f3b7ca4": "deck2-card13.webp", "bb80c0aeb8f3987ad39ce89066c9d868": "deck2-card14.webp", "5768e99c89c6ea07b0f7d80a91b4ad3d": "site4-boo.jpg", "664f9142a4938129b827b52d3f4060fa": "m4-boo.mp4", "93acde352c6fbea0ec008504aa971b7a": "deck4-card01.webp", "6596616ae0febe3eac0194c37bcfc71b": "site4-frankenstein.jpg", "5335f1739dd28b9b0a7a423dbadbeda4": "m4-frankenstein.mp4", "7f4f2ba6e28f1f53bb13d0d324101ec8": "deck4-card02.webp", "46d174acb53f2fd997dc0f34adc35fe5": "site4-frog.jpg", "c0028502490b70a96c9b15d5a028dc79": "m4-frog-in-a-prince-suit.mp4", "53139809ccc629a79de4105c00a23db3": "deck4-card03.webp", "d27127c2d8921112f2ae98a8faa69849": "site4-witch.jpg", "eaa415e91ec54c02f4b99229c95feac1": "m4-witch-blair.mp4", "fcde75510f989129ebead4d10e26f877": "deck4-card04.webp", "affb9d4c6030d22362dca27b6a3f8c8c": "site4-birdie.jpg", "71dfda5c03dab1cc6bc091a39ca655ee": "m4-bye-bye-birdie.mp4", "ccddadfaf3c227af2c5ee9693e16daf8": "deck4-card05.webp", "a02729fb115c068da0bbe27b01376cf4": "site4-soboard.jpg", "a00e8032d5d3a61e934c72ca42ff473e": "m4-so-board.mp4", "b05fe15c3e09ff6526e5316e1f9eedde": "deck4-card06.webp", "bfd1612259fe31650d17d5cf54ca461c": "site4-moon.jpg", "ee2b854ccbe7d083b5588b687201d58f": "m4-blame-the-moon.mp4", "191546a7ce1ce2a66eaa0128eae5fd0d": "deck4-card07.webp", "f0e0d288ca84a11f139199f0f79765d8": "site4-autopsy.jpg", "863341b72cffcf4634101e72a504989b": "m4-friendship-autopsy.mp4", "6f52e214eba212386763add653691533": "deck4-card08.webp", "d8ce2b00a80b9b78014a47a3bfa06ff4": "site4-costume.jpg", "00c171162a893f2477be1f01714092e7": "m4-costume-party.mp4", "2e0bac5598b0dc0391c8ac8efd251669": "deck4-card09.webp", "236be47e07c6fc91773023bb078367d6": "site4-selfprot.jpg", "0423f255a101fc362af863d7a038a10c": "m4-self-protection.mp4", "eb7b921fd91cf1c7caeb0a4c9beb55a2": "deck4-card10.webp", "23db2f86268def6e25798761ede099e8": "site4-why.jpg", "1760663bffe18770ca3497758aa7c47d": "m4-why-are-you-behaving-like-this.mp4", "25a9103ccf75317588700853769c89dd": "deck4-card11.webp", "a1670fe1a289181d4b1f9c1e315cebdc": "site4-never.jpg", "24fe6f3692476e9348240221667157f8": "m4-if-i-never-met-you-2.mp4", "0224f2004c142cdd3d7f6326f2289313": "deck4-card12.webp", "652fc941d922bb3d530a668be852dd52": "site4-cover.jpg"};
+const MAP={"c0c6ced60fdc14cd375ceea6a59b1d29": "site2-cover.jpg", "2dfc50861c7efcaa3151fe5dfa99174a": "band-ball3.webp", "7f8d313d94b859eb3256e17336150b65": "v1-ball-loop4.mp4", "a59b1ddb6d52042662069449ae99fcd5": "v1-poster4.jpg", "ae011844041852d42edfefb2d380ba98": "vid-album-teaser-30.mp4", "31ebe0ac2732509023d119609b4029c3": "vid-teaser-poster.jpg", "387d6d9883b3f1b3e0e9748f8edc8cfe": "posters-p-voodoo.jpg", "3bf8f09092183e4c2b6afb71195923c4": "posters-p-boo.jpg", "fc7dcc50eccf873c18c4f312dcb9a948": "member-lilac.webp", "2e262753e8336227d6246ed24823443d": "member-asmar.webp", "0e89cd1ce10a794e8f268718cf4a19f0": "member-yamm.webp", "19831b338b929d3a304159659cdb5bd8": "member-lattam.webp", "e4ce63d7e0b62c23d48e7fc2ee0ddf17": "icons2-ghosts.webp", "0741205406c263acb0cf16107055318d": "icons2-mask2.webp", "97f7fb528741f904e90554df10191832": "icons2-frog.webp", "97be3ab33c0f2fc8c57d7de809fa0570": "icons2-computer.webp", "5dad0d60d102df047c1d9adb2420ea3f": "icons2-gram1.webp", "984c24b2b3305504ae27a2d09ce08e86": "icons2-moon.webp", "c971c929b20cd8d1d84187037000cc13": "icons2-planchette.webp", "c152115921b5498fb72ef41521587f31": "icons-scalpel.webp", "79120e2ec3a54e42522d07f7d6cfa987": "icons2-jar.webp", "d19c8dd29e66f2322e8c3206c278cd18": "icons2-planet.webp", "aa93056e6f94a8e7a32a9018465a966b": "icons2-doll.webp", "f9bbac44a97688f01ac57ad8432a1149": "icons2-eye.webp", "677480e32081c6149699f2318d308d53": "icons2-feather.webp", "dfe91f82b6a4c5f12f5326915e212fa0": "icons2-heart.webp", "f6fffcf5739245ddbd6513af13ca3922": "site3-boo.jpg", "9a1c1211245a335ae3e6e9fbb2ef604c": "site3-costume.jpg", "d376dafadc3eb6b6300aed8b33985509": "site3-frog.jpg", "2d7d2f9e783b3d6ee19a72ecd54687d9": "site3-auntie.jpg", "77a68842a1f87809285d2d9f2e7e7734": "site3-why.jpg", "c0b34eea2e3996deaf470e828e364c7e": "site3-moon.jpg", "20b3deecaaed5709abef72726dbaf965": "site3-soboard.jpg", "752154adc9a463960df974056eaaeee0": "site3-autopsy.jpg", "f03d241439d071073b6b45ccbcb86deb": "site3-crickets.jpg", "8e13fc4b50f593a5777564486c67a625": "site3-sadturn.jpg", "def08b95880ccae29b7acddca955d47f": "site3-voodoo.jpg", "df59be32ab6f132ae48e421ff69431dc": "site3-selfprot.jpg", "7204e1d57fdbbf4e0148377dea153d2a": "site3-birdie.jpg", "0773c2e30db2ef6eacb466a7fd6ba091": "site3-frankenstein.jpg", "520ab19cc1094280158fb19abf7fcdc3": "m4-boo.mp4", "4550d5f5ca96f2b81f32def40e477bb5": "m4-costume-party.mp4", "23838ded4766aac56b8b4e221c2a4222": "m4-frog-in-a-prince-suit.mp4", "536d07bba4ba22ceb2e0aa4833ef575a": "m4-auntie-ai.mp4", "00c5f4028ec3c9b722cda8eb781e861d": "m4-why-are-you-behaving-like-this.mp4", "d253ece9d74b44f300103b45746c804f": "m4-blame-the-moon.mp4", "03b20abd8607040887a59507e7bc9b33": "m4-so-board.mp4", "eff3dba88f78fa8916946d07fb7079cb": "m4-friendship-autopsy.mp4", "72374fdf834d10aca01b937092032a60": "m4-crickets.mp4", "0e0f6c09ca534acbfaad4f0179c33bd9": "m4-sadturn.mp4", "ed10dfcb6c2f502a12790638150dad9f": "m4-voodoo-doll.mp4", "8cf0f0f297cc09b8490b4d26d89dc61b": "m4-self-protection.mp4", "2cf91c64f310d9ef11ec3e9a0388a31e": "m4-bye-bye-birdie.mp4", "0550f5182fe318c862e224ea773cea97": "m4-frankenstein.mp4", "a75fb43c56b34630a3b6272dc806ef34": "shop-doll.jpg", "f407ee513dbc1f6ba591d0d391a7e204": "shop-keychain.jpg", "6a592f4933d556ebd10c955a3cc2370c": "shop-soboard.jpg", "8621d20095a2e2d8fc729fc63738f976": "shop-earring.jpg", "56392f2488d867d177c44e0b796bbd02": "shop-potion.jpg", "8aecd74a7a76e91b684eb098a6454af6": "shop-cap.jpg", "2f7f56b08496dd621a47512159de88a9": "shop-bandana.jpg", "acb5a598ed4c808cf3db0387b2c27cd2": "shop-tote.jpg", "da571eb8610262bb9f896a7c43348c94": "shop-bracelet.jpg", "ea5178696c01b77a246654b605ba8cf0": "shop-pins.jpg", "0c86b813b92148d268209b8efd38a252": "shop-lamp.jpg", "fd76773b3c93fb0ff90681f22c1989a5": "shop-vinyl.jpg", "f46c7f0614490a41e791f7ef283c296d": "shop-tees.jpg", "197e5b10279a6ec8e836926ce07164dc": "shop-mug.jpg", "25dbcd655ef4a62c731d58f2206265c7": "deck2-card01.webp", "06d47dfb2964442109d5987f605c1f02": "deck2-card02.webp", "85fe138f8b061afe8c4a425061cffabc": "deck2-card03.webp", "d23394cf0398bdeac55db00682774f1e": "deck2-card04.webp", "9621ba4e03aaf19c011008d1ea992742": "deck2-card05.webp", "561dc3ec486994e3a0eaa3dd2f0ae422": "deck2-card06.webp", "430d57f871473c3133f254bac37e1972": "deck2-card07.webp", "56978c2c954684f010a84125ec9cb05a": "deck2-card08.webp", "7033a04929681fb77cfd44ec3426d08d": "deck2-card09.webp", "5640e0af19223680783a2caf130889c7": "deck2-card10.webp", "f939f03a749d46cf9c18e075babfa3f4": "deck2-card11.webp", "83c01f1dc8b23349dc1513d6c0702c6d": "deck2-card12.webp", "a96d7d10f958628e73458b6d5f3b7ca4": "deck2-card13.webp", "bb80c0aeb8f3987ad39ce89066c9d868": "deck2-card14.webp", "5768e99c89c6ea07b0f7d80a91b4ad3d": "site4-boo.jpg", "664f9142a4938129b827b52d3f4060fa": "m4-boo.mp4", "93acde352c6fbea0ec008504aa971b7a": "deck4-card01.webp", "6596616ae0febe3eac0194c37bcfc71b": "site4-frankenstein.jpg", "5335f1739dd28b9b0a7a423dbadbeda4": "m4-frankenstein.mp4", "7f4f2ba6e28f1f53bb13d0d324101ec8": "deck4-card02.webp", "46d174acb53f2fd997dc0f34adc35fe5": "site4-frog.jpg", "c0028502490b70a96c9b15d5a028dc79": "m4-frog-in-a-prince-suit.mp4", "53139809ccc629a79de4105c00a23db3": "deck4-card03.webp", "d27127c2d8921112f2ae98a8faa69849": "site4-witch.jpg", "eaa415e91ec54c02f4b99229c95feac1": "m4-witch-blair.mp4", "fcde75510f989129ebead4d10e26f877": "deck4-card04.webp", "affb9d4c6030d22362dca27b6a3f8c8c": "site4-birdie.jpg", "71dfda5c03dab1cc6bc091a39ca655ee": "m4-bye-bye-birdie.mp4", "ccddadfaf3c227af2c5ee9693e16daf8": "deck4-card05.webp", "a02729fb115c068da0bbe27b01376cf4": "site4-soboard.jpg", "a00e8032d5d3a61e934c72ca42ff473e": "m4-so-board.mp4", "b05fe15c3e09ff6526e5316e1f9eedde": "deck4-card06.webp", "bfd1612259fe31650d17d5cf54ca461c": "site4-moon.jpg", "ee2b854ccbe7d083b5588b687201d58f": "m4-blame-the-moon.mp4", "191546a7ce1ce2a66eaa0128eae5fd0d": "deck4-card07.webp", "f0e0d288ca84a11f139199f0f79765d8": "site4-autopsy.jpg", "863341b72cffcf4634101e72a504989b": "m4-friendship-autopsy.mp4", "6f52e214eba212386763add653691533": "deck4-card08.webp", "d8ce2b00a80b9b78014a47a3bfa06ff4": "site4-costume.jpg", "00c171162a893f2477be1f01714092e7": "m4-costume-party.mp4", "2e0bac5598b0dc0391c8ac8efd251669": "deck4-card09.webp", "236be47e07c6fc91773023bb078367d6": "site4-selfprot.jpg", "0423f255a101fc362af863d7a038a10c": "m4-self-protection.mp4", "eb7b921fd91cf1c7caeb0a4c9beb55a2": "deck4-card10.webp", "23db2f86268def6e25798761ede099e8": "site4-why.jpg", "1760663bffe18770ca3497758aa7c47d": "m4-why-are-you-behaving-like-this.mp4", "25a9103ccf75317588700853769c89dd": "deck4-card11.webp", "a1670fe1a289181d4b1f9c1e315cebdc": "site4-never.jpg", "24fe6f3692476e9348240221667157f8": "m4-if-i-never-met-you-2.mp4", "0224f2004c142cdd3d7f6326f2289313": "deck4-card12.webp", "652fc941d922bb3d530a668be852dd52": "site4-cover.jpg"};
 const B=id=>MAP[id]||('missing/'+id);
 const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
 const OBJ=['93acde352c6fbea0ec008504aa971b7a','7f4f2ba6e28f1f53bb13d0d324101ec8','53139809ccc629a79de4105c00a23db3','fcde75510f989129ebead4d10e26f877','ccddadfaf3c227af2c5ee9693e16daf8','b05fe15c3e09ff6526e5316e1f9eedde','191546a7ce1ce2a66eaa0128eae5fd0d','6f52e214eba212386763add653691533','2e0bac5598b0dc0391c8ac8efd251669','eb7b921fd91cf1c7caeb0a4c9beb55a2','25a9103ccf75317588700853769c89dd','0224f2004c142cdd3d7f6326f2289313']; const CARDS=['93acde352c6fbea0ec008504aa971b7a','7f4f2ba6e28f1f53bb13d0d324101ec8','53139809ccc629a79de4105c00a23db3','fcde75510f989129ebead4d10e26f877','ccddadfaf3c227af2c5ee9693e16daf8','b05fe15c3e09ff6526e5316e1f9eedde','191546a7ce1ce2a66eaa0128eae5fd0d','6f52e214eba212386763add653691533','2e0bac5598b0dc0391c8ac8efd251669','eb7b921fd91cf1c7caeb0a4c9beb55a2','25a9103ccf75317588700853769c89dd','0224f2004c142cdd3d7f6326f2289313'];
@@ -568,10 +568,10 @@ const SHOP=[
         { kind: 'Mug', name: 'LAY-L Mug', line: 'For coffee, tea or potions.', img: 'merch/merch-mug.webp', fit: 'cover', alt: 'Three LAY-L mugs: black with the pink logo, cream with the black cat, and cream with Arabic lettering' }
       ];
 const MEMBERS=[
-        { name: 'Lilac', role: 'Lead vocal', arcana: 'II · The High Priestess', img: B('fc7dcc50eccf873c18c4f312dcb9a948'), alt: 'Lilac as The High Priestess, seated on a throne with a black cat', accent: '#C9A4E0', line: 'Never forgets. Keeps the pins.' },
-        { name: 'Asmar', role: 'Guitar, vocal', arcana: 'XIII · Death', img: B('2e262753e8336227d6246ed24823443d'), alt: 'Asmar as Death, arms crossed beneath a reaper banner', accent: '#3FC4A4', line: 'Pulled the Death card. Shrugged.' },
-        { name: 'Yamm', role: 'Bass', arcana: 'I · The Magician', img: B('0e89cd1ce10a794e8f268718cf4a19f0'), alt: 'Yamm as The Magician, holding the Magician card', accent: '#D9B26A', line: 'Already saw how this ends.' },
-        { name: 'Lattam', role: 'Drums', arcana: 'IX · The Hermit', img: B('19831b338b929d3a304159659cdb5bd8'), alt: 'Lattam as The Hermit, beside a lantern marked IX', accent: '#8FA6D9', line: 'Says nothing. Reads everything.' }
+        { name: "Lilac", role: "Lead vocal", arcana: "II · The High Priestess", img: B('fc7dcc50eccf873c18c4f312dcb9a948'), ar: 0.6809, w: 749, h: 1100, alt: "Lilac as The High Priestess, card II: long purple hair, gold hoops and a crescent-moon book under a full moon", accent: '#C9A4E0', line: "Never forgets. Keeps the pins." },
+        { name: "Asmar", role: "Guitar, vocal", arcana: "XIII · Death", img: B('2e262753e8336227d6246ed24823443d'), ar: 0.6809, w: 749, h: 1100, alt: "Asmar as Death, card XIII: green hair under a black cap, a white lily in his hand, ruins and ravens behind an eclipse", accent: '#9DB07F', line: "Pulled the Death card. Shrugged." },
+        { name: "Yamm", role: "Bass", arcana: "I · The Magician", img: B('0e89cd1ce10a794e8f268718cf4a19f0'), ar: 0.8245, w: 907, h: 1100, alt: "Yamm as The Magician, card I: cream headwrap and robes, one hand raised in a gold swirl over a chalice, sword and pentacle", accent: '#D9B26A', line: "Already saw how this ends." },
+        { name: "Lattam", role: "Drums", arcana: "IX · The Hermit", img: B('19831b338b929d3a304159659cdb5bd8'), ar: 0.8245, w: 907, h: 1100, alt: "Lattam as The Hermit, card IX: spiky hair and a mask, holding up a lantern with a star inside, a raven at his side", accent: '#8FA6D9', line: "Says nothing. Reads everything." }
       ];
 const tracks=T.map((r,i)=>({title:r[0],len:r[1],art:B(r[2]),audio:B(r[3]),line:r[4],color:r[5],alt:r[6],slug:r[0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),num:R[i],card:B(CARDS[i]),obj:B(OBJ[i])}));
 /* text colour with the better contrast on a song colour */
@@ -584,7 +584,7 @@ const hero=$('hero'), player=$('player');
 function renderActs(){
   const R=[-4,2.5,-1.5,3.5,-2.5,1.5,-3,2], Y=[0,34,-8,22,6,40,-4,18];
   $('acts').innerHTML=`<div class="act act-all"><div class="act-cards">`+
-   tracks.map((t,i)=>{const on=i===cur;return `<button type="button" data-play="${i}" class="layl-card spread-card" aria-label="Play ${esc(t.title)}" style="--r:${R[i%8]}deg;--y:${Y[(i+3)%8]}px;cursor: pointer; font-family: inherit; color: #101013; background: transparent; border: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; align-items: stretch;"><img src="${t.card}" alt="" loading="lazy" width="600" height="1289" style="width: 100%; height: auto; aspect-ratio: 600 / 1289; object-fit: contain; display: block;${on?' filter: drop-shadow(0 0 0 #F52B7B) drop-shadow(0 0 12px #F52B7B);':''}"><span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-align: center; color: ${on?'#F52B7B':'#101013'};">${on?'Playing':'Play'} · ${esc(t.title)}</span></button>`}).join('')+`</div></div>`;
+   tracks.map((t,i)=>{const on=i===cur;return `<button type="button" data-play="${i}" class="layl-card spread-card" aria-label="Play ${esc(t.title)}" style="--r:${R[i%8]}deg;--y:${Y[(i+3)%8]}px;cursor: pointer; font-family: inherit; color: #101013; background: transparent; border: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; align-items: stretch;"><img src="${t.card}" alt="" loading="lazy" width="600" height="1289" style="width: 100%; height: auto; aspect-ratio: 600 / 1289; object-fit: contain; display: block;${on?' filter: drop-shadow(0 0 0 #9A62D4) drop-shadow(0 0 12px #9A62D4);':''}"><span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-align: center; color: ${on?'#5E2E96':'#101013'};">${on?'Playing':'Play'} · ${esc(t.title)}</span></button>`}).join('')+`</div></div>`;
   placeVision();
 }
 /* the song's artwork pops open under the row of the card you pressed */
@@ -611,8 +611,8 @@ function drawNext(){
   c.classList.add('flip'); setTimeout(()=>{ renderDrawn(); c.style.setProperty('--tilt',(Math.random()*8-4).toFixed(1)+'deg'); c.classList.remove('flip'); },260);
 }
 function renderStatic(){
-  $('members').outerHTML=MEMBERS.map((m,i)=>`<div class="member" style="--r:${i%2?1.5:-1.5}deg"><div style="position: relative;"><img src="${m.img}" alt="${esc(m.alt)}" loading="lazy" style="border: 2px solid ${m.accent};"><span class="member-arc" style="color: ${m.accent}; border: 1px solid ${m.accent};">${m.arcana}</span></div><span class="member-name">${m.name}</span><span class="member-role" style="color: ${m.accent};">${m.role}</span><p style="margin: 0; font-size: 15px; line-height: 1.5;">${esc(m.line)}</p></div>`).join('');
-  $('shopGrid').outerHTML=SHOP.map(p=>`<div style="display: flex; flex-direction: column; background: #F9D9A6; color: #101013; border-radius: 10px; overflow: hidden;"><div style="aspect-ratio: 4 / 5; background: #0B0B0D;"><button type="button" class="shop-img" data-zoom="${p.img}" data-zname="${esc(p.name)}" data-zalt="${esc(p.alt)}" aria-label="View ${esc(p.name)} larger"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: ${p.fit}; display: block;"></button></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1;"><span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #7A1E46;">${p.kind}</span><span style="font-family: 'Bodoni Moda', serif; font-weight: 700; font-size: 22px; line-height: 1.15;">${esc(p.name)}</span><span style="font-size: 14px; line-height: 1.45; flex: 1;">${esc(p.line)}</span><button type="button" data-notify="${esc(p.name)}" class="layl-btn" style="cursor: pointer; font-family: inherit; margin-top: 10px; align-self: flex-start; background: #101013; color: #F9D9A6; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 13px; border: 2px solid #101013;">Notify me</button></div></div>`).join('');
+  $('members').outerHTML=MEMBERS.map((m,i)=>`<div class="member" style="--r:${i%2?1.5:-1.5}deg;--ar:${m.ar}"><img src="${m.img}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async"><span class="member-name">${m.name}</span><span class="member-role" style="color: ${m.accent};">${m.role}</span><p style="margin: 0; font-size: 15px; line-height: 1.5;">${esc(m.line)}</p></div>`).join('');
+  $('shopGrid').outerHTML=SHOP.map(p=>`<div style="display: flex; flex-direction: column; background: #F9D9A6; color: #101013; border-radius: 10px; overflow: hidden;"><div style="aspect-ratio: 4 / 5; background: #0B0B0D;"><button type="button" class="shop-img" data-zoom="${p.img}" data-zname="${esc(p.name)}" data-zalt="${esc(p.alt)}" aria-label="View ${esc(p.name)} larger"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: ${p.fit}; display: block;"></button></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1;"><span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #5E2E96;">${p.kind}</span><span style="font-family: 'Bodoni Moda', serif; font-weight: 700; font-size: 22px; line-height: 1.15;">${esc(p.name)}</span><span style="font-size: 14px; line-height: 1.45; flex: 1;">${esc(p.line)}</span><button type="button" data-notify="${esc(p.name)}" class="layl-btn" style="cursor: pointer; font-family: inherit; margin-top: 10px; align-self: flex-start; background: #101013; color: #F9D9A6; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 13px; border: 2px solid #101013;">Notify me</button></div></div>`).join('');
 }
 function setSound(on){ hero.muted=!on; if(on){ hero.currentTime=0; hush('hero'); } hero.play().catch(()=>{}); $('soundLabel').textContent=on?'Sound off':'Sound on'; $('soundBtn').setAttribute('aria-pressed',String(on)); }
 function play(i,at){ cur=i; setSound(false); const t=tracks[i]; $('nowbar').hidden=false; document.body.style.paddingBottom='120px'; $('nowObj').src=t.obj; $('nowNum').textContent=t.num; $('nowTitle').textContent=t.title; player.src=t.audio; kReset(); if(LP.open){ lpBuild(); } if(at){ player.addEventListener('loadedmetadata',()=>{ player.currentTime=at; },{once:true}); } player.play().catch(()=>{}); renderActs(); }
