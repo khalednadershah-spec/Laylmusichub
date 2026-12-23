@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LAY-L — I Guess the Fortuneteller Is Right…</title>
-<meta name="description" content="LAY-L. The album I Guess the Fortuneteller Is Right…, out 7 May 2027.">
-<meta property="og:title" content="LAY-L — I Guess the Fortuneteller Is Right…">
+<title>LAY-L — I Guess the Fortune Teller Was Right…</title>
+<meta name="description" content="LAY-L’s new album, I Guess the Fortune Teller Was Right… Twelve songs, twelve tarot cards. Draw one and listen.">
+<meta property="og:title" content="LAY-L — I Guess the Fortune Teller Was Right…">
 <meta property="og:type" content="music.album">
-<meta property="og:url" content="https://lay-l.com/">
-<meta property="og:description" content="The album from LAY-L, out 7 May 2027. First single Voodoo Doll, 22 January 2027.">
-<meta property="og:image" content="https://lay-l.com/brand/og-image.jpg">
+<meta property="og:url" content="https://lay-l.com/fortuneteller.html">
+<meta property="og:description" content="The new album from LAY-L. Twelve songs, twelve tarot cards. Draw one and listen.">
+<meta property="og:image" content="https://lay-l.com/brand/og-fortune-teller.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="LAY-L — I Guess the Fortuneteller Is Right…">
-<meta name="twitter:image" content="https://lay-l.com/brand/og-image.jpg">
+<meta name="twitter:title" content="LAY-L — I Guess the Fortune Teller Was Right…">
+<meta name="twitter:image" content="https://lay-l.com/brand/og-fortune-teller.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
@@ -25,7 +25,7 @@
 body{margin:0;background:#101013}
 a{color:inherit}a:hover{color:#F52B7B}
 @keyframes layl-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.layl-marquee{animation:layl-marquee 60s linear infinite}
+.layl-marquee{animation:layl-marquee 84s linear infinite}
 .layl-card{transition:transform .25s ease, box-shadow .25s ease}
 .layl-card:hover{transform:translateY(-6px) rotate(-0.6deg);box-shadow:0 14px 0 -6px #101013}
 .layl-card:focus-visible{outline:3px solid #F52B7B;outline-offset:4px}
@@ -61,6 +61,8 @@ a{color:inherit}a:hover{color:#F52B7B}
 .lyp-body{flex:1;overflow-y:auto;padding:30vh 22px;text-align:center;scroll-behavior:smooth;overscroll-behavior:contain}
 .lyp-body p{margin:0;padding:5px 0;font-family:'Bodoni Moda',serif;font-weight:700;font-size:clamp(20px,3vw,30px);line-height:1.3;color:#4E4E53;cursor:pointer;transition:color .2s}
 .lyp-body p.gapb{margin-top:26px}
+.lyp-body.static{padding:28px 22px 44px}
+.lyp-body.static p,.lyp-body.static p:hover{color:#F9D9A6;cursor:default}
 .lyp-body p.past{color:#8A8A8F}
 .lyp-body p.cur{color:#77777C}
 .lyp-body p.cur span.on{color:#F9D9A6}
@@ -115,6 +117,10 @@ a{color:inherit}a:hover{color:#F52B7B}
 .act:nth-child(2) .act-cards{padding-left:0;padding-right:9%}
 .act:nth-child(2) .act-name{margin-left:0}
 .act:nth-child(2) .act-num{left:auto;right:-.05em}
+.act-all{padding-top:64px}
+.act-all .act-cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 30px;padding:0}
+@media (max-width:1100px){.act-all .act-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:700px){.act-all{padding-top:40px}.act-all .act-cards{grid-template-columns:1fr 1fr;gap:28px 16px}}
 .spread-card{transform:translateY(var(--y,0)) rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.3,.7,.3,1),filter .35s}
 .spread-card:hover,.spread-card:focus-visible{transform:translateY(calc(var(--y,0) - 14px)) rotate(0deg) scale(1.04);z-index:2}
 .spread-card img{filter:drop-shadow(0 10px 0 rgba(16,16,19,.12))}
@@ -127,13 +133,6 @@ a{color:inherit}a:hover{color:#F52B7B}
  .spread-card span{font-size:10px !important;letter-spacing:1px !important}
 }
 @media (prefers-reduced-motion:reduce){.spread-card,#drawnCard{transition:none}}
-/* --- single: type collision --- */
-.single-ghost{position:absolute;right:-4vw;top:50%;transform:translateY(-52%);font-family:'Bodoni Moda',serif;font-style:italic;font-weight:800;font-size:clamp(160px,26vw,420px);line-height:.8;color:transparent;-webkit-text-stroke:2px #101013;opacity:.22;white-space:nowrap;pointer-events:none;user-select:none}
-.single-art img{transform:rotate(-2.5deg);box-shadow:14px 14px 0 #101013}
-.single-title{margin:0;font-family:'Bodoni Moda',serif;font-weight:700;font-size:clamp(64px,8vw,128px);line-height:.82;letter-spacing:-3px;display:flex;flex-direction:column}
-.single-title .i{font-style:italic;color:#F52B7B;-webkit-text-stroke:1.5px #101013;margin-left:.9em}
-@media (min-width:1100px){.single-copy{position:relative;z-index:2}.single-title{margin-left:-170px}.single-title span:first-child{background:#ABD33F;align-self:flex-start;padding:0 .14em 0 .1em;box-shadow:0 0 0 2px #101013}}
-@media (max-width:700px){.single-ghost{top:14%;font-size:150px}.single-art img{box-shadow:8px 8px 0 #101013}}
 /* --- band: staggered editorial --- */
 .band-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;align-items:start}
 .member{position:relative;display:flex;flex-direction:column;gap:14px}
@@ -239,9 +238,9 @@ a{color:inherit}a:hover{color:#F52B7B}
 @media (prefers-reduced-motion:reduce){.g-progress span{transition:none}}
 </style>
 <style>
-.hero-art{margin:0;line-height:0;width:min(88vw,860px)}
+.hero-art{margin:0;line-height:0;width:min(86vw,600px)}
 .hero-art img{display:block;width:100%;height:auto}
-@media (max-width:700px){.hero-art{width:calc(100vw - 32px) !important;padding:0 !important}}
+@media (max-width:700px){.hero-art{width:calc(100vw - 72px) !important;padding:0 !important}}
 .shop-img{cursor:zoom-in;display:block;width:100%;height:100%;padding:0;border:0;background:none}
 .shop-img:focus-visible{outline:3px solid #F52B7B;outline-offset:-3px}
 .zdlg{border:0;padding:0;background:transparent;max-width:min(92vw,720px);max-height:92vh;overflow:visible}
@@ -301,15 +300,15 @@ a{color:inherit}a:hover{color:#F52B7B}
 <div class="hero-ball" style="width: min(92vw, 820px); flex-shrink: 0; margin-top: -24px;">
 <div class="layl-float" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
 <div style="position: absolute; left: 12.7%; top: 3.8%; width: 74.3%; height: 74.3%; border-radius: 50%; overflow: hidden; background: #101013; filter: brightness(1.35) contrast(1.05) saturate(1.1);">
-<video id="hero" autoplay muted loop playsinline preload="auto" poster="v1-poster2.jpg" src="v1-ball-teaser2.mp4" aria-label="LAY-L album teaser playing inside a crystal ball" style="width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.04);"></video>
+<video id="hero" autoplay muted loop playsinline preload="auto" poster="v1-poster2.jpg" src="v1-ball-teaser3.mp4" aria-label="LAY-L album teaser playing inside a crystal ball" style="width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.04);"></video>
 <div style="position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 50%, rgba(16,16,19,0) 75%, rgba(16,16,19,0.2) 100%);"></div>
 </div>
 <img src="band-ball2.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;">
 <button type="button" data-act="toggleSound" aria-pressed="false" id="soundBtn" class="ball-sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M19 5a10 10 0 0 1 0 14"/></svg><span id="soundLabel">Sound on</span></button>
 </div>
 </div>
-<p class="hero-kick" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #ABD33F;">LAY-L · The album · 7 May 2027</p>
-<h1 class="hero-title hero-art"><img src="brand/album-title-cream.png" width="2113" height="651" alt="I Guess the Fortuneteller Is Right…" fetchpriority="high"></h1>
+<p class="hero-kick" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #ABD33F;">LAY-L · The new album</p>
+<h1 class="hero-title hero-art"><img src="brand/album-title-2027-cream.png" width="869" height="492" alt="I Guess the Fortune Teller Was Right…" fetchpriority="high"></h1>
 <div class="hero-btns" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 8px;">
 <a href="#reading" class="layl-btn" style="text-decoration: none; background: #F9D9A6; color: #101013; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 2px solid #F9D9A6;">Draw a card</a>
 <button type="button" data-act="playAll" class="layl-btn" style="cursor: pointer; background: transparent; color: #F9D9A6; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 2px solid #F9D9A6; font-family: inherit;">Play the album</button>
@@ -320,8 +319,8 @@ a{color:inherit}a:hover{color:#F52B7B}
 <div class="mq" role="region" aria-label="Lyrics from the album. Tap one to hear it." style="background: #ABD33F; color: #101013; overflow: hidden; border-top: 2px solid #101013; border-bottom: 2px solid #101013; position: relative;">
 <span class="mq-hint" aria-hidden="true">Tap a lyric ▸ hear it</span>
 <div class="layl-marquee mq-track" style="display: flex; width: max-content; padding: 18px 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 30px; white-space: nowrap;">
-<span class="mq-run"><button type="button" class="mq-l" data-lyric="Hey girl, hold my purse" data-song="10" data-at="46.03">Hey girl, hold my purse</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Turns out I was the touch" data-song="8" data-at="41.59">Turns out I was the touch</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Boo! (Not you!)" data-song="0" data-at="60.52">Boo! (Not you!)</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Bon appétit" data-song="2" data-at="194.35">Bon appétit</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Funny how you love me when I’m nonchalant-y" data-song="12" data-at="61.0">Funny how you love me when I’m nonchalant-y</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Return to sad-turn" data-song="9" data-at="73.9">Return to sad-turn</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="I showed up in my birthday suit" data-song="1" data-at="92.14">I showed up in my birthday suit</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="It’s alive!" data-song="13" data-at="139.48">It’s alive!</button><span class="mq-s" aria-hidden="true">✦</span></span>
-<span class="mq-run" aria-hidden="true"><button type="button" class="mq-l" data-lyric="Hey girl, hold my purse" data-song="10" data-at="46.03" tabindex="-1">Hey girl, hold my purse</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Turns out I was the touch" data-song="8" data-at="41.59" tabindex="-1">Turns out I was the touch</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Boo! (Not you!)" data-song="0" data-at="60.52" tabindex="-1">Boo! (Not you!)</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Bon appétit" data-song="2" data-at="194.35" tabindex="-1">Bon appétit</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Funny how you love me when I’m nonchalant-y" data-song="12" data-at="61.0" tabindex="-1">Funny how you love me when I’m nonchalant-y</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Return to sad-turn" data-song="9" data-at="73.9" tabindex="-1">Return to sad-turn</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="I showed up in my birthday suit" data-song="1" data-at="92.14" tabindex="-1">I showed up in my birthday suit</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="It’s alive!" data-song="13" data-at="139.48" tabindex="-1">It’s alive!</button><span class="mq-s" aria-hidden="true">✦</span></span>
+<span class="mq-run"><button type="button" class="mq-l" data-lyric="Boo! (Not you!)" data-song="0" data-at="60.52">Boo! (Not you!)</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="It’s alive!" data-song="1" data-at="139.48">It’s alive!</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="We crash on purpose then pretend it’s the moon" data-song="6" data-at="57.81">We crash on purpose then pretend it’s the moon</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Bon appétit" data-song="2" data-at="194.35">Bon appétit</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Thought we were chosen family" data-song="7" data-at="17.09">Thought we were chosen family</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Funny how you love me when I’m nonchalant-y" data-song="4" data-at="61.0">Funny how you love me when I’m nonchalant-y</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="If it points to no" data-song="5" data-at="81.98">If it points to no</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="I showed up in my birthday suit" data-song="8" data-at="92.14">I showed up in my birthday suit</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="This is just your self-protection" data-song="9" data-at="65.45">This is just your self-protection</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Why are you behaving like this, nana?" data-song="10" data-at="1.01">Why are you behaving like this, nana?</button><span class="mq-s" aria-hidden="true">✦</span></span>
+<span class="mq-run" aria-hidden="true"><button type="button" class="mq-l" data-lyric="Boo! (Not you!)" data-song="0" data-at="60.52" tabindex="-1">Boo! (Not you!)</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="It’s alive!" data-song="1" data-at="139.48" tabindex="-1">It’s alive!</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="We crash on purpose then pretend it’s the moon" data-song="6" data-at="57.81" tabindex="-1">We crash on purpose then pretend it’s the moon</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Bon appétit" data-song="2" data-at="194.35" tabindex="-1">Bon appétit</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Thought we were chosen family" data-song="7" data-at="17.09" tabindex="-1">Thought we were chosen family</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Funny how you love me when I’m nonchalant-y" data-song="4" data-at="61.0" tabindex="-1">Funny how you love me when I’m nonchalant-y</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="If it points to no" data-song="5" data-at="81.98" tabindex="-1">If it points to no</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="I showed up in my birthday suit" data-song="8" data-at="92.14" tabindex="-1">I showed up in my birthday suit</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="This is just your self-protection" data-song="9" data-at="65.45" tabindex="-1">This is just your self-protection</button><span class="mq-s" aria-hidden="true">✦</span><button type="button" class="mq-l" data-lyric="Why are you behaving like this, nana?" data-song="10" data-at="1.01" tabindex="-1">Why are you behaving like this, nana?</button><span class="mq-s" aria-hidden="true">✦</span></span>
 </div>
 </div>
 
@@ -346,33 +345,15 @@ a{color:inherit}a:hover{color:#F52B7B}
 <div style="max-width: 1360px; margin: 0 auto; padding: 112px 32px 96px;">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; padding-bottom: 24px; border-bottom: 2px solid #101013;">
 <div style="display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap;">
-<img src="site2-cover.jpg" alt="Album cover: the four members of LAY-L" style="width: 148px; height: 148px; object-fit: cover; display: block; border: 2px solid #101013; border-radius: 4px;">
+<img src="site4-cover.jpg" alt="Album cover: Lilac, Lattam, Yamm and Asmar looking up into a crystal ball" style="width: 148px; height: 148px; object-fit: cover; display: block; border: 2px solid #101013; border-radius: 4px;">
 <div style="display: flex; flex-direction: column; gap: 8px;">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;">The spread · 14 cards · 54:30</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;">The spread · 12 cards · 46:33</p>
 <h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: clamp(44px, 5vw, 72px); line-height: 1; letter-spacing: -1px;">Every song is a card</h2>
 </div>
 </div>
 <p style="margin: 0; font-size: 15px; max-width: 320px; line-height: 1.5;">Tap any card to play it. Pre-master mixes, private preview.</p>
 </div>
 <div id="acts"></div>
-</div>
-</section>
-
-<section id="single" class="single" style="background: #ABD33F; color: #101013; position: relative; overflow: hidden;">
-<span class="single-ghost" aria-hidden="true">Voodoo</span>
-<div class="single-in" style="position: relative; max-width: 1360px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px;">
-<div class="single-art" style="flex: 1.4 1 560px;">
-<img src="posters-p-voodoo.jpg" alt="Voodoo Doll poster: Lilac pinning a voodoo doll" style="width: 100%; aspect-ratio: 1344 / 768; object-fit: cover; display: block; border-radius: 4px;">
-</div>
-<div class="single-copy" style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px;">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #101013;">First single · Friday 22 January 2027</p>
-<h2 class="single-title"><span>Voodoo</span> <span class="i">Doll</span></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 420px;">A clever bit of payback with a beat drop. Pre-save it, then hand someone your purse.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px;">
-<button type="button" data-act="playVoodoo" class="layl-btn" style="cursor: pointer; background: #101013; color: #F9D9A6; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 2px solid #101013; font-family: inherit;">Play Voodoo Doll</button>
-<button type="button" data-notify="Voodoo Doll pre-save" class="layl-btn" style="cursor: pointer; font-family: inherit; background: transparent; color: #101013; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 2px solid #101013;">Pre-save</button>
-</div>
-</div>
 </div>
 </section>
 
@@ -395,24 +376,21 @@ a{color:inherit}a:hover{color:#F52B7B}
 <div class="g-ctrl"><button type="button" class="g-btn" data-g="-1" aria-label="Previous artwork">←</button><button type="button" class="g-btn" data-g="1" aria-label="Next artwork">→</button></div>
 </div>
 <div class="g-strip" id="gStrip" tabindex="0" role="region" aria-label="Artwork gallery, scrolls sideways">
-<figure class="g-it g-xl g-start"><img src="site2-cover.jpg" alt="Album cover: Lilac, Asmar, Yamm and Lattam under swirling pink LAY-L lettering" loading="lazy" width="1254" height="1254"><figcaption><span class="g-no">LAYL–000</span><span class="g-t">The cover</span><span class="g-m">I Guess the Fortuneteller Is Right… · 7 May 2027</span></figcaption></figure>
-<div class="g-note g-center" aria-hidden="true"><span class="g-big">14</span><span class="g-vert">songs · fourteen title cards · one reading</span></div>
+<figure class="g-it g-xl g-start"><img src="site4-cover.jpg" alt="Album cover: Lilac, Lattam, Yamm and Asmar looking up into a crystal ball, under the title" loading="lazy" width="1254" height="1254"><figcaption><span class="g-no">LAYL–000</span><span class="g-t">The cover</span><span class="g-m">I Guess the Fortune Teller Was Right…</span></figcaption></figure>
+<div class="g-note g-center" aria-hidden="true"><span class="g-big">12</span><span class="g-vert">songs · twelve title cards · one reading</span></div>
 <figure class="g-it g-l g-end g-vcap"><img src="posters-p-boo.jpg" alt="Boo poster: the band surrounded by green ghosts" loading="lazy" width="1344" height="768"><figcaption><span class="g-no">LAYL–P01</span><span class="g-t">Boo, the poster</span></figcaption></figure>
-<figure class="g-it g-l g-end"><img src="site3-boo.jpg" alt="Boo: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–001</span><span class="g-t">Boo</span><span class="g-m">Track I · Act I</span><button type="button" class="g-play" data-play="0" aria-label="Play Boo">▸ Play</button></figcaption></figure>
-<figure class="g-it g-s g-start"><img src="site3-costume.jpg" alt="Costume Party: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–002</span><span class="g-t">Costume Party</span><span class="g-m">Track II · Act I</span><button type="button" class="g-play" data-play="1" aria-label="Play Costume Party">▸ Play</button></figcaption></figure>
-<figure class="g-it g-m g-center"><img src="site3-frog.jpg" alt="Frog in a Prince Suit: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–003</span><span class="g-t">Frog in a Prince Suit</span><span class="g-m">Track III · Act I</span><button type="button" class="g-play" data-play="2" aria-label="Play Frog in a Prince Suit">▸ Play</button></figcaption></figure>
-<figure class="g-it g-s g-end g-vcap"><img src="site3-auntie.jpg" alt="Auntie A.I.: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–004</span><span class="g-t">Auntie A.I.</span><span class="g-m">Track IV · Act I</span><button type="button" class="g-play" data-play="3" aria-label="Play Auntie A.I.">▸ Play</button></figcaption></figure>
-<figure class="g-it g-l g-start"><img src="site3-why.jpg" alt="Why Are You Behaving Like This?: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–005</span><span class="g-t">Why Are You Behaving Like This?</span><span class="g-m">Track V · Act II</span><button type="button" class="g-play" data-play="4" aria-label="Play Why Are You Behaving Like This?">▸ Play</button></figcaption></figure>
-<figure class="g-it g-m g-center"><img src="site3-moon.jpg" alt="Blame the Moon: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–006</span><span class="g-t">Blame the Moon</span><span class="g-m">Track VI · Act II</span><button type="button" class="g-play" data-play="5" aria-label="Play Blame the Moon">▸ Play</button></figcaption></figure>
-<figure class="g-it g-s g-end"><img src="site3-soboard.jpg" alt="So Board: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–007</span><span class="g-t">So Board</span><span class="g-m">Track VII · Act II</span><button type="button" class="g-play" data-play="6" aria-label="Play So Board">▸ Play</button></figcaption></figure>
-<div class="g-note g-start" aria-hidden="true"><span class="g-vert g-vert-l">Act II · The Unravelling</span><span class="g-big g-big-o">II</span></div>
-<figure class="g-it g-l g-start g-vcap"><img src="site3-autopsy.jpg" alt="Friendship Autopsy: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–008</span><span class="g-t">Friendship Autopsy</span><span class="g-m">Track VIII · Act II</span><button type="button" class="g-play" data-play="7" aria-label="Play Friendship Autopsy">▸ Play</button></figcaption></figure>
-<figure class="g-it g-m g-end"><img src="site3-crickets.jpg" alt="Crickets: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–009</span><span class="g-t">Crickets</span><span class="g-m">Track IX · Act II</span><button type="button" class="g-play" data-play="8" aria-label="Play Crickets">▸ Play</button></figcaption></figure>
-<figure class="g-it g-s g-center"><img src="site3-sadturn.jpg" alt="SAdTURN: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–010</span><span class="g-t">SAdTURN</span><span class="g-m">Track X · Act III</span><button type="button" class="g-play" data-play="9" aria-label="Play SAdTURN">▸ Play</button></figcaption></figure>
-<figure class="g-it g-m g-start"><img src="site3-voodoo.jpg" alt="Voodoo Doll: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–011</span><span class="g-t">Voodoo Doll</span><span class="g-m">Track XI · Act III</span><button type="button" class="g-play" data-play="10" aria-label="Play Voodoo Doll">▸ Play</button></figcaption></figure>
-<figure class="g-it g-l g-end g-vcap"><img src="site3-selfprot.jpg" alt="Self Protection: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–012</span><span class="g-t">Self Protection</span><span class="g-m">Track XII · Act III</span><button type="button" class="g-play" data-play="11" aria-label="Play Self Protection">▸ Play</button></figcaption></figure>
-<figure class="g-it g-s g-center"><img src="site3-birdie.jpg" alt="Bye Bye Birdie: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–013</span><span class="g-t">Bye Bye Birdie</span><span class="g-m">Track XIII · Act III</span><button type="button" class="g-play" data-play="12" aria-label="Play Bye Bye Birdie">▸ Play</button></figcaption></figure>
-<figure class="g-it g-m g-start"><img src="site3-frankenstein.jpg" alt="Frankenstein: title artwork" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–014</span><span class="g-t">Frankenstein</span><span class="g-m">Track XIV · Act III</span><button type="button" class="g-play" data-play="13" aria-label="Play Frankenstein">▸ Play</button></figcaption></figure>
+<figure class="g-it g-l g-end"><img src="site4-boo.jpg" alt="Boo: title artwork, Lilac putting on red lipstick, reflected in a phone screen" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–001</span><span class="g-t">Boo</span><span class="g-m">Track I · 3:33</span><button type="button" class="g-play" data-play="0" aria-label="Play Boo">▸ Play</button></figcaption></figure>
+<figure class="g-it g-s g-start"><img src="site4-frankenstein.jpg" alt="Frankenstein: title artwork, a stitched green hand holding a martini" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–002</span><span class="g-t">Frankenstein</span><span class="g-m">Track II · 3:20</span><button type="button" class="g-play" data-play="1" aria-label="Play Frankenstein">▸ Play</button></figcaption></figure>
+<figure class="g-it g-m g-center"><img src="site4-frog.jpg" alt="Frog in a Prince Suit: title artwork, Asmar in a tuxedo with a frog for a bow tie" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–003</span><span class="g-t">Frog in a Prince Suit</span><span class="g-m">Track III · 3:30</span><button type="button" class="g-play" data-play="2" aria-label="Play Frog in a Prince Suit">▸ Play</button></figcaption></figure>
+<figure class="g-it g-s g-end g-vcap"><img src="site4-witch.jpg" alt="Witch Blair: title artwork, a ringed hand holding a white lily" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–004</span><span class="g-t">Witch Blair</span><span class="g-m">Track IV · 3:54</span><button type="button" class="g-play" data-play="3" aria-label="Play Witch Blair">▸ Play</button></figcaption></figure>
+<figure class="g-it g-l g-start"><img src="site4-birdie.jpg" alt="Bye Bye Birdie: title artwork, Lilac and a small bird" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–005</span><span class="g-t">Bye Bye Birdie</span><span class="g-m">Track V · 3:54</span><button type="button" class="g-play" data-play="4" aria-label="Play Bye Bye Birdie">▸ Play</button></figcaption></figure>
+<figure class="g-it g-m g-center"><img src="site4-soboard.jpg" alt="So Board: title artwork, Lilac at a Ouija board with a ghostly hand" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–006</span><span class="g-t">So Board</span><span class="g-m">Track VI · 3:33</span><button type="button" class="g-play" data-play="5" aria-label="Play So Board">▸ Play</button></figcaption></figure>
+<figure class="g-it g-s g-end"><img src="site4-moon.jpg" alt="Blame the Moon: title artwork, the title written across a full moon" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–007</span><span class="g-t">Blame the Moon</span><span class="g-m">Track VII · 4:39</span><button type="button" class="g-play" data-play="6" aria-label="Play Blame the Moon">▸ Play</button></figcaption></figure>
+<figure class="g-it g-l g-start g-vcap"><img src="site4-autopsy.jpg" alt="Friendship Autopsy: title artwork, a torn photo of friends stitched back together" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–008</span><span class="g-t">Friendship Autopsy</span><span class="g-m">Track VIII · 4:02</span><button type="button" class="g-play" data-play="7" aria-label="Play Friendship Autopsy">▸ Play</button></figcaption></figure>
+<figure class="g-it g-m g-end"><img src="site4-costume.jpg" alt="Costume Party: title artwork, a woman with a bob holding a smiling white mask" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–009</span><span class="g-t">Costume Party</span><span class="g-m">Track IX · 4:22</span><button type="button" class="g-play" data-play="8" aria-label="Play Costume Party">▸ Play</button></figcaption></figure>
+<figure class="g-it g-s g-center"><img src="site4-selfprot.jpg" alt="Self Protection: title artwork, an eye at a brass door peephole" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–010</span><span class="g-t">Self Protection</span><span class="g-m">Track X · 4:17</span><button type="button" class="g-play" data-play="9" aria-label="Play Self Protection">▸ Play</button></figcaption></figure>
+<figure class="g-it g-m g-start"><img src="site4-why.jpg" alt="Why Are You Behaving Like This?: title artwork, white trousers and shoes tied together by their laces" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–011</span><span class="g-t">Why Are You Behaving Like This?</span><span class="g-m">Track XI · 3:50</span><button type="button" class="g-play" data-play="10" aria-label="Play Why Are You Behaving Like This?">▸ Play</button></figcaption></figure>
+<figure class="g-it g-l g-end g-vcap"><img src="site4-never.jpg" alt="If I Never Met You: title artwork, two faces in the lines of a palm" loading="lazy" width="1400" height="788"><figcaption><span class="g-no">LAYL–012</span><span class="g-t">If I Never Met You</span><span class="g-m">Track XII · 3:39</span><button type="button" class="g-play" data-play="11" aria-label="Play If I Never Met You">▸ Play</button></figcaption></figure>
 </div>
 <div class="g-progress" aria-hidden="true"><span id="gBar"></span></div>
 </section>
@@ -422,10 +400,10 @@ a{color:inherit}a:hover{color:#F52B7B}
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px;">
 <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;">Watch</p>
 <h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 64px; line-height: 0.95; letter-spacing: -1px;">The album <span style="font-style: italic;">teaser</span></h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.55;">36 seconds on a mountaintop, then the ghosts arrive. Sound on.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55;">Thirty seconds on a mountaintop, then the ghosts arrive. Sound on.</p>
 </div>
 <div style="flex: 2 1 560px; border: 2px solid #101013; border-radius: 12px; padding: 10px; background: #101013;">
-<video id="teaser" controls preload="metadata" playsinline poster="vid-teaser-poster.jpg" src="vid-album-teaser.mp4" aria-label="LAY-L album teaser" style="width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 6px; background: #101013;"></video>
+<video id="teaser" controls preload="metadata" playsinline poster="vid-teaser-poster.jpg" src="vid-album-teaser-30.mp4" aria-label="LAY-L album teaser" style="width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 6px; background: #101013;"></video>
 </div>
 </div>
 </section>
@@ -468,7 +446,7 @@ a{color:inherit}a:hover{color:#F52B7B}
 <div style="max-width: 1360px; margin: 0 auto; padding: 24px 32px 56px; display: flex; flex-wrap: wrap; gap: 56px; justify-content: space-between;">
 <div class="foot-col">
 <span class="foot-k">Listen</span>
-<p style="margin: 0; max-width: 320px; line-height: 1.5;">Voodoo Doll lands Friday 22 January 2027 on Spotify, Apple Music, YouTube Music and Anghami. Until then, every song plays right here.</p>
+<p style="margin: 0; max-width: 320px; line-height: 1.5;">Every song on the album plays right here, before it plays anywhere else.</p>
 <a href="#spread">Play the private preview ↑</a>
 </div>
 <div class="foot-col">
@@ -539,25 +517,23 @@ a{color:inherit}a:hover{color:#F52B7B}
 </div>
 
 <script>
-const MAP={"c0c6ced60fdc14cd375ceea6a59b1d29": "site2-cover.jpg", "2dfc50861c7efcaa3151fe5dfa99174a": "band-ball2.webp", "7f8d313d94b859eb3256e17336150b65": "v1-ball-teaser2.mp4", "a59b1ddb6d52042662069449ae99fcd5": "v1-poster2.jpg", "ae011844041852d42edfefb2d380ba98": "vid-album-teaser.mp4", "31ebe0ac2732509023d119609b4029c3": "vid-teaser-poster.jpg", "387d6d9883b3f1b3e0e9748f8edc8cfe": "posters-p-voodoo.jpg", "3bf8f09092183e4c2b6afb71195923c4": "posters-p-boo.jpg", "fc7dcc50eccf873c18c4f312dcb9a948": "port-lilac_1536x2048.jpg", "2e262753e8336227d6246ed24823443d": "port-asmar_1536x2048.jpg", "0e89cd1ce10a794e8f268718cf4a19f0": "port-yamm_1536x2048.jpg", "19831b338b929d3a304159659cdb5bd8": "port-lattam_1536x2048.jpg", "e4ce63d7e0b62c23d48e7fc2ee0ddf17": "icons2-ghosts.webp", "0741205406c263acb0cf16107055318d": "icons2-mask2.webp", "97f7fb528741f904e90554df10191832": "icons2-frog.webp", "97be3ab33c0f2fc8c57d7de809fa0570": "icons2-computer.webp", "5dad0d60d102df047c1d9adb2420ea3f": "icons2-gram1.webp", "984c24b2b3305504ae27a2d09ce08e86": "icons2-moon.webp", "c971c929b20cd8d1d84187037000cc13": "icons2-planchette.webp", "c152115921b5498fb72ef41521587f31": "icons-scalpel.webp", "79120e2ec3a54e42522d07f7d6cfa987": "icons2-jar.webp", "d19c8dd29e66f2322e8c3206c278cd18": "icons2-planet.webp", "aa93056e6f94a8e7a32a9018465a966b": "icons2-doll.webp", "f9bbac44a97688f01ac57ad8432a1149": "icons2-eye.webp", "677480e32081c6149699f2318d308d53": "icons2-feather.webp", "dfe91f82b6a4c5f12f5326915e212fa0": "icons2-heart.webp", "f6fffcf5739245ddbd6513af13ca3922": "site3-boo.jpg", "9a1c1211245a335ae3e6e9fbb2ef604c": "site3-costume.jpg", "d376dafadc3eb6b6300aed8b33985509": "site3-frog.jpg", "2d7d2f9e783b3d6ee19a72ecd54687d9": "site3-auntie.jpg", "77a68842a1f87809285d2d9f2e7e7734": "site3-why.jpg", "c0b34eea2e3996deaf470e828e364c7e": "site3-moon.jpg", "20b3deecaaed5709abef72726dbaf965": "site3-soboard.jpg", "752154adc9a463960df974056eaaeee0": "site3-autopsy.jpg", "f03d241439d071073b6b45ccbcb86deb": "site3-crickets.jpg", "8e13fc4b50f593a5777564486c67a625": "site3-sadturn.jpg", "def08b95880ccae29b7acddca955d47f": "site3-voodoo.jpg", "df59be32ab6f132ae48e421ff69431dc": "site3-selfprot.jpg", "7204e1d57fdbbf4e0148377dea153d2a": "site3-birdie.jpg", "0773c2e30db2ef6eacb466a7fd6ba091": "site3-frankenstein.jpg", "520ab19cc1094280158fb19abf7fcdc3": "m4-boo.mp4", "4550d5f5ca96f2b81f32def40e477bb5": "m4-costume-party.mp4", "23838ded4766aac56b8b4e221c2a4222": "m4-frog-in-a-prince-suit.mp4", "536d07bba4ba22ceb2e0aa4833ef575a": "m4-auntie-ai.mp4", "00c5f4028ec3c9b722cda8eb781e861d": "m4-why-are-you-behaving-like-this.mp4", "d253ece9d74b44f300103b45746c804f": "m4-blame-the-moon.mp4", "03b20abd8607040887a59507e7bc9b33": "m4-so-board.mp4", "eff3dba88f78fa8916946d07fb7079cb": "m4-friendship-autopsy.mp4", "72374fdf834d10aca01b937092032a60": "m4-crickets.mp4", "0e0f6c09ca534acbfaad4f0179c33bd9": "m4-sadturn.mp4", "ed10dfcb6c2f502a12790638150dad9f": "m4-voodoo-doll.mp4", "8cf0f0f297cc09b8490b4d26d89dc61b": "m4-self-protection.mp4", "2cf91c64f310d9ef11ec3e9a0388a31e": "m4-bye-bye-birdie.mp4", "0550f5182fe318c862e224ea773cea97": "m4-frankenstein.mp4", "a75fb43c56b34630a3b6272dc806ef34": "shop-doll.jpg", "f407ee513dbc1f6ba591d0d391a7e204": "shop-keychain.jpg", "6a592f4933d556ebd10c955a3cc2370c": "shop-soboard.jpg", "8621d20095a2e2d8fc729fc63738f976": "shop-earring.jpg", "56392f2488d867d177c44e0b796bbd02": "shop-potion.jpg", "8aecd74a7a76e91b684eb098a6454af6": "shop-cap.jpg", "2f7f56b08496dd621a47512159de88a9": "shop-bandana.jpg", "acb5a598ed4c808cf3db0387b2c27cd2": "shop-tote.jpg", "da571eb8610262bb9f896a7c43348c94": "shop-bracelet.jpg", "ea5178696c01b77a246654b605ba8cf0": "shop-pins.jpg", "0c86b813b92148d268209b8efd38a252": "shop-lamp.jpg", "fd76773b3c93fb0ff90681f22c1989a5": "shop-vinyl.jpg", "f46c7f0614490a41e791f7ef283c296d": "shop-tees.jpg", "197e5b10279a6ec8e836926ce07164dc": "shop-mug.jpg", "25dbcd655ef4a62c731d58f2206265c7": "deck2-card01.webp", "06d47dfb2964442109d5987f605c1f02": "deck2-card02.webp", "85fe138f8b061afe8c4a425061cffabc": "deck2-card03.webp", "d23394cf0398bdeac55db00682774f1e": "deck2-card04.webp", "9621ba4e03aaf19c011008d1ea992742": "deck2-card05.webp", "561dc3ec486994e3a0eaa3dd2f0ae422": "deck2-card06.webp", "430d57f871473c3133f254bac37e1972": "deck2-card07.webp", "56978c2c954684f010a84125ec9cb05a": "deck2-card08.webp", "7033a04929681fb77cfd44ec3426d08d": "deck2-card09.webp", "5640e0af19223680783a2caf130889c7": "deck2-card10.webp", "f939f03a749d46cf9c18e075babfa3f4": "deck2-card11.webp", "83c01f1dc8b23349dc1513d6c0702c6d": "deck2-card12.webp", "a96d7d10f958628e73458b6d5f3b7ca4": "deck2-card13.webp", "bb80c0aeb8f3987ad39ce89066c9d868": "deck2-card14.webp"};
+const MAP={"c0c6ced60fdc14cd375ceea6a59b1d29": "site2-cover.jpg", "2dfc50861c7efcaa3151fe5dfa99174a": "band-ball2.webp", "7f8d313d94b859eb3256e17336150b65": "v1-ball-teaser3.mp4", "a59b1ddb6d52042662069449ae99fcd5": "v1-poster2.jpg", "ae011844041852d42edfefb2d380ba98": "vid-album-teaser-30.mp4", "31ebe0ac2732509023d119609b4029c3": "vid-teaser-poster.jpg", "387d6d9883b3f1b3e0e9748f8edc8cfe": "posters-p-voodoo.jpg", "3bf8f09092183e4c2b6afb71195923c4": "posters-p-boo.jpg", "fc7dcc50eccf873c18c4f312dcb9a948": "port-lilac_1536x2048.jpg", "2e262753e8336227d6246ed24823443d": "port-asmar_1536x2048.jpg", "0e89cd1ce10a794e8f268718cf4a19f0": "port-yamm_1536x2048.jpg", "19831b338b929d3a304159659cdb5bd8": "port-lattam_1536x2048.jpg", "e4ce63d7e0b62c23d48e7fc2ee0ddf17": "icons2-ghosts.webp", "0741205406c263acb0cf16107055318d": "icons2-mask2.webp", "97f7fb528741f904e90554df10191832": "icons2-frog.webp", "97be3ab33c0f2fc8c57d7de809fa0570": "icons2-computer.webp", "5dad0d60d102df047c1d9adb2420ea3f": "icons2-gram1.webp", "984c24b2b3305504ae27a2d09ce08e86": "icons2-moon.webp", "c971c929b20cd8d1d84187037000cc13": "icons2-planchette.webp", "c152115921b5498fb72ef41521587f31": "icons-scalpel.webp", "79120e2ec3a54e42522d07f7d6cfa987": "icons2-jar.webp", "d19c8dd29e66f2322e8c3206c278cd18": "icons2-planet.webp", "aa93056e6f94a8e7a32a9018465a966b": "icons2-doll.webp", "f9bbac44a97688f01ac57ad8432a1149": "icons2-eye.webp", "677480e32081c6149699f2318d308d53": "icons2-feather.webp", "dfe91f82b6a4c5f12f5326915e212fa0": "icons2-heart.webp", "f6fffcf5739245ddbd6513af13ca3922": "site3-boo.jpg", "9a1c1211245a335ae3e6e9fbb2ef604c": "site3-costume.jpg", "d376dafadc3eb6b6300aed8b33985509": "site3-frog.jpg", "2d7d2f9e783b3d6ee19a72ecd54687d9": "site3-auntie.jpg", "77a68842a1f87809285d2d9f2e7e7734": "site3-why.jpg", "c0b34eea2e3996deaf470e828e364c7e": "site3-moon.jpg", "20b3deecaaed5709abef72726dbaf965": "site3-soboard.jpg", "752154adc9a463960df974056eaaeee0": "site3-autopsy.jpg", "f03d241439d071073b6b45ccbcb86deb": "site3-crickets.jpg", "8e13fc4b50f593a5777564486c67a625": "site3-sadturn.jpg", "def08b95880ccae29b7acddca955d47f": "site3-voodoo.jpg", "df59be32ab6f132ae48e421ff69431dc": "site3-selfprot.jpg", "7204e1d57fdbbf4e0148377dea153d2a": "site3-birdie.jpg", "0773c2e30db2ef6eacb466a7fd6ba091": "site3-frankenstein.jpg", "520ab19cc1094280158fb19abf7fcdc3": "m4-boo.mp4", "4550d5f5ca96f2b81f32def40e477bb5": "m4-costume-party.mp4", "23838ded4766aac56b8b4e221c2a4222": "m4-frog-in-a-prince-suit.mp4", "536d07bba4ba22ceb2e0aa4833ef575a": "m4-auntie-ai.mp4", "00c5f4028ec3c9b722cda8eb781e861d": "m4-why-are-you-behaving-like-this.mp4", "d253ece9d74b44f300103b45746c804f": "m4-blame-the-moon.mp4", "03b20abd8607040887a59507e7bc9b33": "m4-so-board.mp4", "eff3dba88f78fa8916946d07fb7079cb": "m4-friendship-autopsy.mp4", "72374fdf834d10aca01b937092032a60": "m4-crickets.mp4", "0e0f6c09ca534acbfaad4f0179c33bd9": "m4-sadturn.mp4", "ed10dfcb6c2f502a12790638150dad9f": "m4-voodoo-doll.mp4", "8cf0f0f297cc09b8490b4d26d89dc61b": "m4-self-protection.mp4", "2cf91c64f310d9ef11ec3e9a0388a31e": "m4-bye-bye-birdie.mp4", "0550f5182fe318c862e224ea773cea97": "m4-frankenstein.mp4", "a75fb43c56b34630a3b6272dc806ef34": "shop-doll.jpg", "f407ee513dbc1f6ba591d0d391a7e204": "shop-keychain.jpg", "6a592f4933d556ebd10c955a3cc2370c": "shop-soboard.jpg", "8621d20095a2e2d8fc729fc63738f976": "shop-earring.jpg", "56392f2488d867d177c44e0b796bbd02": "shop-potion.jpg", "8aecd74a7a76e91b684eb098a6454af6": "shop-cap.jpg", "2f7f56b08496dd621a47512159de88a9": "shop-bandana.jpg", "acb5a598ed4c808cf3db0387b2c27cd2": "shop-tote.jpg", "da571eb8610262bb9f896a7c43348c94": "shop-bracelet.jpg", "ea5178696c01b77a246654b605ba8cf0": "shop-pins.jpg", "0c86b813b92148d268209b8efd38a252": "shop-lamp.jpg", "fd76773b3c93fb0ff90681f22c1989a5": "shop-vinyl.jpg", "f46c7f0614490a41e791f7ef283c296d": "shop-tees.jpg", "197e5b10279a6ec8e836926ce07164dc": "shop-mug.jpg", "25dbcd655ef4a62c731d58f2206265c7": "deck2-card01.webp", "06d47dfb2964442109d5987f605c1f02": "deck2-card02.webp", "85fe138f8b061afe8c4a425061cffabc": "deck2-card03.webp", "d23394cf0398bdeac55db00682774f1e": "deck2-card04.webp", "9621ba4e03aaf19c011008d1ea992742": "deck2-card05.webp", "561dc3ec486994e3a0eaa3dd2f0ae422": "deck2-card06.webp", "430d57f871473c3133f254bac37e1972": "deck2-card07.webp", "56978c2c954684f010a84125ec9cb05a": "deck2-card08.webp", "7033a04929681fb77cfd44ec3426d08d": "deck2-card09.webp", "5640e0af19223680783a2caf130889c7": "deck2-card10.webp", "f939f03a749d46cf9c18e075babfa3f4": "deck2-card11.webp", "83c01f1dc8b23349dc1513d6c0702c6d": "deck2-card12.webp", "a96d7d10f958628e73458b6d5f3b7ca4": "deck2-card13.webp", "bb80c0aeb8f3987ad39ce89066c9d868": "deck2-card14.webp", "5768e99c89c6ea07b0f7d80a91b4ad3d": "site4-boo.jpg", "664f9142a4938129b827b52d3f4060fa": "m4-boo.mp4", "2e63db78677b9e46e09b773536dd0d86": "deck3-card01.webp", "4324517ce5faaa5145bdb169affc8a18": "icons2-ghosts.webp", "6596616ae0febe3eac0194c37bcfc71b": "site4-frankenstein.jpg", "5335f1739dd28b9b0a7a423dbadbeda4": "m4-frankenstein.mp4", "7ec7f843dc5f845d373467ef176d1fb7": "deck3-card02.webp", "7a7a0d541dce36a59c455f2c42be343a": "icons2-heart.webp", "46d174acb53f2fd997dc0f34adc35fe5": "site4-frog.jpg", "c0028502490b70a96c9b15d5a028dc79": "m4-frog-in-a-prince-suit.mp4", "2f10ffcdb98d4f35bf13abff7f47b6bf": "deck3-card03.webp", "709bbe9f13cfa3dbe4169d12e54c51b1": "icons2-frog.webp", "d27127c2d8921112f2ae98a8faa69849": "site4-witch.jpg", "eaa415e91ec54c02f4b99229c95feac1": "m4-witch-blair.mp4", "1b5a3a205bf7d9ab1b00c7ffa486edb3": "deck3-card04.webp", "affb9d4c6030d22362dca27b6a3f8c8c": "site4-birdie.jpg", "71dfda5c03dab1cc6bc091a39ca655ee": "m4-bye-bye-birdie.mp4", "77f53cc2805f77936ca94ecfe5343e68": "deck3-card05.webp", "804abec205089040edb4f1d6aee7bbc1": "icons2-feather.webp", "a02729fb115c068da0bbe27b01376cf4": "site4-soboard.jpg", "a00e8032d5d3a61e934c72ca42ff473e": "m4-so-board.mp4", "9ba96aa3deba7e8a1ac757bc87c6841b": "deck3-card06.webp", "47552705a3964b28dab3c95ac6ac8a61": "icons2-planchette.webp", "bfd1612259fe31650d17d5cf54ca461c": "site4-moon.jpg", "ee2b854ccbe7d083b5588b687201d58f": "m4-blame-the-moon.mp4", "8cf4c304a41397da127c2e1265b42ec7": "deck3-card07.webp", "174be7e49d8c87c937d83ac937615234": "icons2-moon.webp", "f0e0d288ca84a11f139199f0f79765d8": "site4-autopsy.jpg", "863341b72cffcf4634101e72a504989b": "m4-friendship-autopsy.mp4", "ba31f007ef17e879f3d1d4f591e34f44": "deck3-card08.webp", "3d01b2cd8d1542946ae11fdeff64d729": "icons-scalpel.webp", "d8ce2b00a80b9b78014a47a3bfa06ff4": "site4-costume.jpg", "00c171162a893f2477be1f01714092e7": "m4-costume-party.mp4", "adb760c1c8bed29de6d1f396a005b56d": "deck3-card09.webp", "b0ce966a8050b14e3f78bc6c78f5c409": "icons2-mask2.webp", "236be47e07c6fc91773023bb078367d6": "site4-selfprot.jpg", "0423f255a101fc362af863d7a038a10c": "m4-self-protection.mp4", "eceee4edf8790376ad09a0a5303786e8": "deck3-card10.webp", "beadc06e6a30ea1c709f8d846f608573": "icons2-eye.webp", "23db2f86268def6e25798761ede099e8": "site4-why.jpg", "1760663bffe18770ca3497758aa7c47d": "m4-why-are-you-behaving-like-this.mp4", "3ebc86509478f32b042599728f16ee16": "deck3-card11.webp", "2cb00f43e3b05dd922b099daa46cb940": "icons2-gram1.webp", "a1670fe1a289181d4b1f9c1e315cebdc": "site4-never.jpg", "2ca69ba3a9e2c010d6ed05c898f14d71": "m4-if-i-never-met-you.mp4", "b86ce3d803bc6aa07389e627d957060c": "deck3-card12.webp", "652fc941d922bb3d530a668be852dd52": "site4-cover.jpg"};
 const B=id=>MAP[id]||('missing/'+id);
 const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
-const OBJ=['e4ce63d7e0b62c23d48e7fc2ee0ddf17','0741205406c263acb0cf16107055318d','97f7fb528741f904e90554df10191832','97be3ab33c0f2fc8c57d7de809fa0570','5dad0d60d102df047c1d9adb2420ea3f','984c24b2b3305504ae27a2d09ce08e86','c971c929b20cd8d1d84187037000cc13','c152115921b5498fb72ef41521587f31','79120e2ec3a54e42522d07f7d6cfa987','d19c8dd29e66f2322e8c3206c278cd18','aa93056e6f94a8e7a32a9018465a966b','f9bbac44a97688f01ac57ad8432a1149','677480e32081c6149699f2318d308d53','dfe91f82b6a4c5f12f5326915e212fa0']; const CARDS=['25dbcd655ef4a62c731d58f2206265c7','06d47dfb2964442109d5987f605c1f02','85fe138f8b061afe8c4a425061cffabc','d23394cf0398bdeac55db00682774f1e','9621ba4e03aaf19c011008d1ea992742','561dc3ec486994e3a0eaa3dd2f0ae422','430d57f871473c3133f254bac37e1972','56978c2c954684f010a84125ec9cb05a','7033a04929681fb77cfd44ec3426d08d','5640e0af19223680783a2caf130889c7','f939f03a749d46cf9c18e075babfa3f4','83c01f1dc8b23349dc1513d6c0702c6d','a96d7d10f958628e73458b6d5f3b7ca4','bb80c0aeb8f3987ad39ce89066c9d868'];
+const OBJ=['4324517ce5faaa5145bdb169affc8a18','7a7a0d541dce36a59c455f2c42be343a','709bbe9f13cfa3dbe4169d12e54c51b1','1b5a3a205bf7d9ab1b00c7ffa486edb3','804abec205089040edb4f1d6aee7bbc1','47552705a3964b28dab3c95ac6ac8a61','174be7e49d8c87c937d83ac937615234','3d01b2cd8d1542946ae11fdeff64d729','b0ce966a8050b14e3f78bc6c78f5c409','beadc06e6a30ea1c709f8d846f608573','2cb00f43e3b05dd922b099daa46cb940','b86ce3d803bc6aa07389e627d957060c']; const CARDS=['2e63db78677b9e46e09b773536dd0d86','7ec7f843dc5f845d373467ef176d1fb7','2f10ffcdb98d4f35bf13abff7f47b6bf','1b5a3a205bf7d9ab1b00c7ffa486edb3','77f53cc2805f77936ca94ecfe5343e68','9ba96aa3deba7e8a1ac757bc87c6841b','8cf4c304a41397da127c2e1265b42ec7','ba31f007ef17e879f3d1d4f591e34f44','adb760c1c8bed29de6d1f396a005b56d','eceee4edf8790376ad09a0a5303786e8','3ebc86509478f32b042599728f16ee16','b86ce3d803bc6aa07389e627d957060c'];
 const T=[
-      ['Boo', '3:33', 'f6fffcf5739245ddbd6513af13ca3922', '520ab19cc1094280158fb19abf7fcdc3', 'Boo! (Not you!) Boo! (Someone new!)', 'The Spectacle'],
-      ['Costume Party', '4:22', '9a1c1211245a335ae3e6e9fbb2ef604c', '4550d5f5ca96f2b81f32def40e477bb5', 'Everybody came disguised. I showed up in my birthday suit.', 'The Spectacle'],
-      ['Frog in a Prince Suit', '3:30', 'd376dafadc3eb6b6300aed8b33985509', '23838ded4766aac56b8b4e221c2a4222', 'You are not as cute as your brain computes.', 'The Spectacle'],
-      ['Auntie A.I.', '4:54', '2d7d2f9e783b3d6ee19a72ecd54687d9', '536d07bba4ba22ceb2e0aa4833ef575a', 'The vision is human, the machine just replies.', 'The Spectacle'],
-      ['Why Are You Behaving Like This?', '3:50', '77a68842a1f87809285d2d9f2e7e7734', '00c5f4028ec3c9b722cda8eb781e861d', 'Why are you behaving like this, nana?', 'The Unravelling'],
-      ['Blame the Moon', '4:39', 'c0b34eea2e3996deaf470e828e364c7e', 'd253ece9d74b44f300103b45746c804f', 'We crash on purpose then pretend it’s the moon.', 'The Unravelling'],
-      ['So Board', '3:33', '20b3deecaaed5709abef72726dbaf965', '03b20abd8607040887a59507e7bc9b33', 'If it points to no, then I guess I’ll know.', 'The Unravelling'],
-      ['Friendship Autopsy', '4:02', '752154adc9a463960df974056eaaeee0', 'eff3dba88f78fa8916946d07fb7079cb', 'Thought we were chosen family.', 'The Unravelling'],
-      ['Crickets', '3:03', 'f03d241439d071073b6b45ccbcb86deb', '72374fdf834d10aca01b937092032a60', 'I thought we were losing touch. Turns out I was the touch.', 'The Unravelling'],
-      ['SAdTURN', '4:04', '8e13fc4b50f593a5777564486c67a625', '0e0f6c09ca534acbfaad4f0179c33bd9', 'Return to Saturn. Return to sad-turn.', 'The Response'],
-      ['Voodoo Doll', '3:30', 'def08b95880ccae29b7acddca955d47f', 'ed10dfcb6c2f502a12790638150dad9f', 'Hey girl, hold my purse.', 'The Response'],
-      ['Self Protection', '4:17', 'df59be32ab6f132ae48e421ff69431dc', '8cf0f0f297cc09b8490b4d26d89dc61b', 'Baby, this ain’t love. This is just your self-protection.', 'The Response'],
-      ['Bye Bye Birdie', '3:54', '7204e1d57fdbbf4e0148377dea153d2a', '2cf91c64f310d9ef11ec3e9a0388a31e', 'Funny how you love me when I’m nonchalant-y.', 'The Response'],
-      ['Frankenstein', '3:20', '0773c2e30db2ef6eacb466a7fd6ba091', '0550f5182fe318c862e224ea773cea97', 'Dead or alive, zombies for life.', 'The Response']
+      ["Boo", '3:33', '5768e99c89c6ea07b0f7d80a91b4ad3d', '664f9142a4938129b827b52d3f4060fa', "Boo! (Not you!) Boo! (Someone new!)", ''],
+      ["Frankenstein", '3:20', '6596616ae0febe3eac0194c37bcfc71b', '5335f1739dd28b9b0a7a423dbadbeda4', "Dead or alive, zombies for life.", ''],
+      ["Frog in a Prince Suit", '3:30', '46d174acb53f2fd997dc0f34adc35fe5', 'c0028502490b70a96c9b15d5a028dc79', "You are not as cute as your brain computes.", ''],
+      ["Witch Blair", '3:54', 'd27127c2d8921112f2ae98a8faa69849', 'eaa415e91ec54c02f4b99229c95feac1', "No, I’m fine. I just lied.", ''],
+      ["Bye Bye Birdie", '3:54', 'affb9d4c6030d22362dca27b6a3f8c8c', '71dfda5c03dab1cc6bc091a39ca655ee', "Funny how you love me when I’m nonchalant-y.", ''],
+      ["So Board", '3:33', 'a02729fb115c068da0bbe27b01376cf4', 'a00e8032d5d3a61e934c72ca42ff473e', "If it points to no, then I guess I’ll know.", ''],
+      ["Blame the Moon", '4:39', 'bfd1612259fe31650d17d5cf54ca461c', 'ee2b854ccbe7d083b5588b687201d58f', "We crash on purpose then pretend it’s the moon.", ''],
+      ["Friendship Autopsy", '4:02', 'f0e0d288ca84a11f139199f0f79765d8', '863341b72cffcf4634101e72a504989b', "Thought we were chosen family.", ''],
+      ["Costume Party", '4:22', 'd8ce2b00a80b9b78014a47a3bfa06ff4', '00c171162a893f2477be1f01714092e7', "Everybody came disguised. I showed up in my birthday suit.", ''],
+      ["Self Protection", '4:17', '236be47e07c6fc91773023bb078367d6', '0423f255a101fc362af863d7a038a10c', "Baby, this ain’t love. This is just your self-protection.", ''],
+      ["Why Are You Behaving Like This?", '3:50', '23db2f86268def6e25798761ede099e8', '1760663bffe18770ca3497758aa7c47d', "Why are you behaving like this, nana?", ''],
+      ["If I Never Met You", '3:39', 'a1670fe1a289181d4b1f9c1e315cebdc', '2ca69ba3a9e2c010d6ed05c898f14d71', "Wish I knew who I could be if I never met you.", '']
     ];
 const SHOP=[
         { kind: 'Jewellery', name: 'Lilac\u2019s Palm-Frond Earring', line: 'Sold single, the way she wears it. For the girls who keep the pins.', img: 'merch/merch-palm-earring.webp', fit: 'cover', alt: 'A pair of long gold palm-frond drop earrings on a cream background' },
@@ -570,7 +546,7 @@ const SHOP=[
         { kind: 'Bracelet', name: 'Self Protection Bracelet', line: 'Charms for protection. This ain\u2019t love, it\u2019s self-protection.', img: 'merch/merch-self-protection-bracelet.webp', fit: 'cover', alt: 'Gold charm bracelet with evil eye, palm frond, black cat, LAY-L, voodoo doll and frog prince charms' },
         { kind: 'Plush', name: 'The LAY-L Voodoo Doll', line: 'Lime, pink stitches, removable pin. A little bad luck for the right people.', img: 'merch/merch-voodoo-plush.webp', fit: 'cover', alt: 'Acid-lime voodoo doll plush with pink stitching, black button eyes and pins in a stitched heart' },
         { kind: 'Bag charm', name: 'Hey Girl, Hold My Purse', line: 'A hot-pink heart that says it for you. Gold hardware, cat and palm-frond charms.', img: 'merch/merch-hold-my-purse.webp', fit: 'cover', alt: 'Hot-pink heart bag charm reading Hey girl hold my purse, hanging from a black handbag' },
-        { kind: 'Vinyl', name: 'I Guess the Fortuneteller Is Right\u2026', line: 'The album on 12\u2033 vinyl, with lyric insert and poster.', img: 'merch/merch-vinyl.webp', fit: 'cover', alt: 'The album sleeve with the four members of LAY-L under pink lettering' },
+        { kind: 'Vinyl', name: 'I Guess the Fortune Teller Was Right\u2026', line: 'The album on 12\u2033 vinyl, with lyric insert and poster.', img: 'merch/merch-vinyl.webp', fit: 'cover', alt: 'The album sleeve with the four members of LAY-L under pink lettering' },
         { kind: 'Tote', name: 'LAY-L Tote Bag', line: 'Black canvas, pink LAY-L. For essentials, spells and drama.', img: 'merch/merch-tote.webp', fit: 'cover', alt: 'Black canvas tote bag printed with the pink LAY-L logo' },
         { kind: 'Keychain', name: 'BOO! Keychain', line: 'Hot-pink enamel BOO! with a black-cat charm. Clip it on and haunt your keys.', img: 'merch/merch-keychain.webp', fit: 'cover', alt: 'Gold keychain with a hot-pink enamel BOO! charm and a small black cat charm, on a black LAY-L backing card' },
         { kind: 'Glassware', name: 'Potion Shot', line: 'Four crystal shot glasses, one per member, each with a jewel stopper. Drink responsibly.', img: 'merch/merch-potion.webp', fit: 'cover', alt: 'Four jewel-toned glass potion shots with gem stoppers, printed with Lilac, Asmar, Yamm and Lattam, in front of a LAY-L gift box' },
@@ -586,22 +562,20 @@ const MEMBERS=[
         { name: 'Lattam', role: 'Drums', arcana: 'IX · The Hermit', img: B('19831b338b929d3a304159659cdb5bd8'), alt: 'Lattam as The Hermit, beside a lantern marked IX', accent: '#8FA6D9', line: 'Says nothing. Reads everything.' }
       ];
 const tracks=T.map((r,i)=>({title:r[0],len:r[1],audio:B(r[3]),line:r[4],num:R[i],card:B(CARDS[i]),obj:B(OBJ[i])}));
-let cur=null, drawn=10;
+let cur=null, drawn=Math.floor(Math.random()*T.length);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hero=$('hero'), player=$('player');
 function renderActs(){
-  const acts=[['I','The Spectacle',0,4],['II','The Unravelling',4,9],['III','The Response',9,14]];
   const R=[-4,2.5,-1.5,3.5,-2.5,1.5,-3,2], Y=[0,34,-8,22,6,40,-4,18];
-  $('acts').innerHTML=acts.map(a=>`<div class="act"><span class="act-num" aria-hidden="true">${a[0]}</span><h3 class="act-name"><em>${a[0]}</em>${a[1]}</h3><div class="act-cards">`+
-   tracks.slice(a[2],a[3]).map((t,j)=>{const i=a[2]+j,on=i===cur;return `<button type="button" data-play="${i}" class="layl-card spread-card" aria-label="Play ${esc(t.title)}" style="--r:${R[i%8]}deg;--y:${Y[(i+3)%8]}px;cursor: pointer; font-family: inherit; color: #101013; background: transparent; border: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; align-items: stretch;"><img src="${t.card}" alt="" loading="lazy" width="720" height="1073" style="width: 100%; height: auto; aspect-ratio: 720 / 1073; object-fit: contain; display: block;${on?' filter: drop-shadow(0 0 0 #F52B7B) drop-shadow(0 0 12px #F52B7B);':''}"><span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-align: center; color: ${on?'#F52B7B':'#101013'};">${on?'Playing':'Play'} · ${esc(t.title)}</span></button>`}).join('')+`</div></div>`).join('');
+  $('acts').innerHTML=`<div class="act act-all"><div class="act-cards">`+
+   tracks.map((t,i)=>{const on=i===cur;return `<button type="button" data-play="${i}" class="layl-card spread-card" aria-label="Play ${esc(t.title)}" style="--r:${R[i%8]}deg;--y:${Y[(i+3)%8]}px;cursor: pointer; font-family: inherit; color: #101013; background: transparent; border: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; align-items: stretch;"><img src="${t.card}" alt="" loading="lazy" width="720" height="1073" style="width: 100%; height: auto; aspect-ratio: 720 / 1073; object-fit: contain; display: block;${on?' filter: drop-shadow(0 0 0 #F52B7B) drop-shadow(0 0 12px #F52B7B);':''}"><span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-align: center; color: ${on?'#F52B7B':'#101013'};">${on?'Playing':'Play'} · ${esc(t.title)}</span></button>`}).join('')+`</div></div>`;
 }
 let firstDraw=true; const deck=[];
 function renderDrawn(){const t=tracks[drawn]; $('drawnCard').src=t.card; $('drawnCard').alt='Tarot card '+t.num+': '+t.title; $('drawnLine').textContent=t.line;
-  if(firstDraw){ $('drawKick').textContent='Your first card is our first single'; $('drawnMeta').textContent='Track '+t.num+', '+t.title+' · out Friday 22 January 2027'; }
-  else { $('drawKick').textContent='The crystal ball says'; $('drawnMeta').textContent='From track '+t.num+', '+t.title+' · '+t.len; } }
+  $('drawKick').textContent='The crystal ball says'; $('drawnMeta').textContent='From track '+t.num+', '+t.title+' · '+t.len; }
 function drawNext(){
-  if(!deck.length){ for(let i=0;i<14;i++) if(i!==drawn) deck.push(i); for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];} }
+  if(!deck.length){ for(let i=0;i<tracks.length;i++) if(i!==drawn) deck.push(i); for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];} }
   firstDraw=false; drawn=deck.pop(); const c=$('drawnCard');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ renderDrawn(); return; }
   c.classList.add('flip'); setTimeout(()=>{ renderDrawn(); c.style.setProperty('--tilt',(Math.random()*8-4).toFixed(1)+'deg'); c.classList.remove('flip'); },260);
@@ -612,7 +586,7 @@ function renderStatic(){
 }
 function setSound(on){ hero.muted=!on; if(on){ hero.currentTime=0; hush('hero'); } hero.play().catch(()=>{}); $('soundLabel').textContent=on?'Sound off':'Sound on'; $('soundBtn').setAttribute('aria-pressed',String(on)); }
 function play(i,at){ cur=i; setSound(false); const t=tracks[i]; $('nowbar').hidden=false; document.body.style.paddingBottom='120px'; $('nowObj').src=t.obj; $('nowNum').textContent=t.num; $('nowTitle').textContent=t.title; player.src=t.audio; kReset(); if(LP.open){ lpBuild(); } if(at){ player.addEventListener('loadedmetadata',()=>{ player.currentTime=at; },{once:true}); } player.play().catch(()=>{}); renderActs(); }
-const nextIdx=()=>cur===null?0:(cur+1)%14;
+const nextIdx=()=>cur===null?0:(cur+1)%tracks.length;
 player.addEventListener('ended',()=>play(nextIdx()));
 const K={line:-1,word:-1,raf:0,data:null};
 function kReset(){K.line=-2;K.word=-1;K.data=(window.LYRICS_SYNC||{})[cur]||null;$('karaoke').hidden=!K.data;$('kLine').innerHTML='';$('kNext').textContent='';$('kLine').className='';document.body.style.paddingBottom=K.data?'190px':'120px';}
@@ -642,7 +616,9 @@ const LP={open:false,line:-1,word:-2,userAt:0};
 function lpBuild(){
   const t=tracks[cur], L=K.data; $('lypNum').textContent=t.num; $('lypTitle').textContent=t.title;
   $('lypFull').href='lyrics.html#'+t.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-  $('lypBody').innerHTML=L?L.map((l,i)=>'<p data-i="'+i+'"'+(i&&l.t-L[i-1].e>1.5?' class="gapb"':'')+'>'+l.w.map(w=>'<span>'+esc(w[0])+'</span>').join(' ')+'</p>').join(''):'<p>No lyrics for this one.</p>';
+  const S=(window.LYRICS_TEXT||{})[cur]; $('lypBody').classList.toggle('static',!L&&!!S);
+  $('lypBody').innerHTML=L?L.map((l,i)=>'<p data-i="'+i+'"'+(i&&l.t-L[i-1].e>1.5?' class="gapb"':'')+'>'+l.w.map(w=>'<span>'+esc(w[0])+'</span>').join(' ')+'</p>').join('')
+    :S?S.map((l,i)=>l?'<p'+(i&&!S[i-1]?' class="gapb"':'')+'>'+esc(l)+'</p>':'').join(''):'<p>No lyrics for this one.</p>';
   LP.line=-1; LP.word=-2;
 }
 function nowbarH(){ const nb=$('nowbar'); document.documentElement.style.setProperty('--nowbar-h',Math.round(innerHeight-nb.getBoundingClientRect().top+12)+'px'); }
@@ -674,7 +650,7 @@ player.addEventListener('loadedmetadata',()=>{ kReset(); if(LP.open){ lpBuild();
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-play]'); if(p){play(+p.dataset.play);return;}
   const a=e.target.closest('[data-act]'); if(!a) return; const k=a.dataset.act;
-  if(k==='playAll') play(0); else if(k==='playVoodoo') play(10); else if(k==='playDrawn') play(drawn);
+  if(k==='playAll') play(0); else if(k==='playDrawn') play(drawn);
   else if(k==='next') play(nextIdx());
   else if(k==='draw') drawNext();
   else if(k==='toggleSound') setSound(hero.muted);
@@ -717,11 +693,11 @@ function wireForm(form,onDone){
   });
 }
 const dlg=$('notifyDlg');
-const NOTE={'Voodoo Doll pre-save':['Pre-save Voodoo Doll','Pre-save opens soon. Leave your email and we’ll send you the link the moment it’s live, then the song on 22 January.']};
+const NOTE={};
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-notify]'); if(!b) return;
   const n=b.dataset.notify, t=NOTE[n]||['Tell me when the '+n.replace(/^The /,'')+' drops','The shop opens in 2027. One email when it’s ready, nothing else.'];
-  $('ndlgK').textContent=n.includes('pre-save')?'First single':'The shop';
+  $('ndlgK').textContent='The shop';
   $('ndlgH').textContent=t[0]; $('ndlgP').textContent=t[1];
   const f=$('notifyForm'); f.reset(); f.querySelector('[name=interest]').value=n; f.querySelector('button').textContent=n.includes('pre-save')?'Remind me':'Notify me';
   dlg.querySelector('.signup-msg').textContent='';
