@@ -121,6 +121,20 @@ a{color:inherit}a:hover{color:#F52B7B}
 .act-all .act-cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 30px;padding:0}
 @media (max-width:1100px){.act-all .act-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:700px){.act-all{padding-top:40px}.act-all .act-cards{grid-template-columns:1fr 1fr;gap:28px 16px}}
+.vision{grid-column:1/-1;position:relative;margin:28px 0 4px;padding:16px;border-radius:16px;background:var(--c);color:var(--fg);display:grid;grid-template-columns:minmax(0,2.3fr) minmax(220px,1fr);gap:28px;align-items:end;box-shadow:0 22px 44px -22px rgba(16,16,19,.6);animation:vision-pop .42s cubic-bezier(.2,.8,.2,1) both;transform-origin:var(--x,50%) 0}
+.vision.still{animation:none}
+.vision::before{content:"";position:absolute;top:-9px;left:var(--x,50%);width:20px;height:20px;background:var(--c);transform:translateX(-50%) rotate(45deg);border-radius:3px}
+.vision img{display:block;width:100%;height:auto;aspect-ratio:1400/788;object-fit:cover;border-radius:9px}
+.vision-cap{display:flex;flex-direction:column;gap:10px;padding:0 10px 6px 0}
+.vision-no{font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;opacity:.85}
+.vision-t{font-family:"Bodoni Moda",serif;font-weight:700;font-size:clamp(28px,3vw,44px);line-height:1;letter-spacing:-.5px}
+.vision-q{font-family:"Bodoni Moda",serif;font-style:italic;font-size:18px;line-height:1.35;opacity:.92}
+.vision-acts{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
+.vision-b{cursor:pointer;text-decoration:none;background:transparent;color:inherit;border:2px solid currentColor;border-radius:999px;padding:9px 18px;font:700 13px "Inter Tight",system-ui,sans-serif}
+.vision-b:hover{background:var(--fg);color:var(--c) !important;border-color:var(--fg) !important}
+@keyframes vision-pop{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
+@media (max-width:900px){.vision{grid-template-columns:1fr;gap:14px;padding:12px}.vision-cap{padding:0 6px 6px}}
+@media (prefers-reduced-motion:reduce){.vision{animation:none}}
 .spread-card{transform:translateY(var(--y,0)) rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.3,.7,.3,1),filter .35s}
 .spread-card:hover,.spread-card:focus-visible{transform:translateY(calc(var(--y,0) - 14px)) rotate(0deg) scale(1.04);z-index:2}
 .spread-card img{filter:drop-shadow(0 10px 0 rgba(16,16,19,.12))}
@@ -361,7 +375,6 @@ a{color:inherit}a:hover{color:#F52B7B}
 <div style="max-width: 1360px; margin: 0 auto; padding: 112px 32px;">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 56px;">
 <h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: clamp(44px, 5vw, 72px); line-height: 1; letter-spacing: -1px;">Four readers. <span style="font-style: italic; color: #ABD33F;">One table.</span></h2>
-<p style="margin: 0; font-size: 15px; max-width: 360px; line-height: 1.5;">LAY-L is an animated band, made with AI tools and directed by people.</p>
 </div>
 <div class="band-grid">
 <div id="members"></div>
@@ -464,7 +477,6 @@ a{color:inherit}a:hover{color:#F52B7B}
 </div>
 <div style="max-width: 1360px; margin: 0 auto; padding: 24px 32px 40px; border-top: 1px solid #2A2A2D; font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
 <span class="foot-brand"><img src="brand/layl-logo-pink.svg" alt="LAY-L" width="130" height="57"><span>© 2027 QAUS Productions</span></span>
-<span>LAY-L is an animated band made with AI tools, directed by people.</span>
 </div>
 </footer>
 
@@ -522,18 +534,18 @@ const B=id=>MAP[id]||('missing/'+id);
 const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
 const OBJ=['93acde352c6fbea0ec008504aa971b7a','7f4f2ba6e28f1f53bb13d0d324101ec8','53139809ccc629a79de4105c00a23db3','fcde75510f989129ebead4d10e26f877','ccddadfaf3c227af2c5ee9693e16daf8','b05fe15c3e09ff6526e5316e1f9eedde','191546a7ce1ce2a66eaa0128eae5fd0d','6f52e214eba212386763add653691533','2e0bac5598b0dc0391c8ac8efd251669','eb7b921fd91cf1c7caeb0a4c9beb55a2','25a9103ccf75317588700853769c89dd','0224f2004c142cdd3d7f6326f2289313']; const CARDS=['93acde352c6fbea0ec008504aa971b7a','7f4f2ba6e28f1f53bb13d0d324101ec8','53139809ccc629a79de4105c00a23db3','fcde75510f989129ebead4d10e26f877','ccddadfaf3c227af2c5ee9693e16daf8','b05fe15c3e09ff6526e5316e1f9eedde','191546a7ce1ce2a66eaa0128eae5fd0d','6f52e214eba212386763add653691533','2e0bac5598b0dc0391c8ac8efd251669','eb7b921fd91cf1c7caeb0a4c9beb55a2','25a9103ccf75317588700853769c89dd','0224f2004c142cdd3d7f6326f2289313'];
 const T=[
-      ["Boo", '3:33', '5768e99c89c6ea07b0f7d80a91b4ad3d', '664f9142a4938129b827b52d3f4060fa', "Boo! (Not you!) Boo! (Someone new!)", ''],
-      ["Frankenstein", '3:20', '6596616ae0febe3eac0194c37bcfc71b', '5335f1739dd28b9b0a7a423dbadbeda4', "Dead or alive, zombies for life.", ''],
-      ["Frog in a Prince Suit", '3:30', '46d174acb53f2fd997dc0f34adc35fe5', 'c0028502490b70a96c9b15d5a028dc79', "You are not as cute as your brain computes.", ''],
-      ["Witch Blair", '3:54', 'd27127c2d8921112f2ae98a8faa69849', 'eaa415e91ec54c02f4b99229c95feac1', "No, I’m fine. I just lied.", ''],
-      ["Bye Bye Birdie", '3:54', 'affb9d4c6030d22362dca27b6a3f8c8c', '71dfda5c03dab1cc6bc091a39ca655ee', "Funny how you love me when I’m nonchalant-y.", ''],
-      ["So Board", '3:33', 'a02729fb115c068da0bbe27b01376cf4', 'a00e8032d5d3a61e934c72ca42ff473e', "If it points to no, then I guess I’ll know.", ''],
-      ["Blame the Moon", '4:39', 'bfd1612259fe31650d17d5cf54ca461c', 'ee2b854ccbe7d083b5588b687201d58f', "We crash on purpose then pretend it’s the moon.", ''],
-      ["Friendship Autopsy", '4:02', 'f0e0d288ca84a11f139199f0f79765d8', '863341b72cffcf4634101e72a504989b', "Thought we were chosen family.", ''],
-      ["Costume Party", '4:22', 'd8ce2b00a80b9b78014a47a3bfa06ff4', '00c171162a893f2477be1f01714092e7', "Everybody came disguised. I showed up in my birthday suit.", ''],
-      ["Self Protection", '4:17', '236be47e07c6fc91773023bb078367d6', '0423f255a101fc362af863d7a038a10c', "Baby, this ain’t love. This is just your self-protection.", ''],
-      ["Why Are You Behaving Like This?", '3:50', '23db2f86268def6e25798761ede099e8', '1760663bffe18770ca3497758aa7c47d', "Why are you behaving like this, nana?", ''],
-      ["If I Never Met You", '3:43', 'a1670fe1a289181d4b1f9c1e315cebdc', '24fe6f3692476e9348240221667157f8', "Wish I knew who I could be if I never met you.", '']
+      ["Boo", '3:33', '5768e99c89c6ea07b0f7d80a91b4ad3d', '664f9142a4938129b827b52d3f4060fa', "Boo! (Not you!) Boo! (Someone new!)", '#71292B', "Boo: Lilac putting on red lipstick, reflected in a phone screen"],
+      ["Frankenstein", '3:20', '6596616ae0febe3eac0194c37bcfc71b', '5335f1739dd28b9b0a7a423dbadbeda4', "Dead or alive, zombies for life.", '#C53B47', "Frankenstein: a stitched green hand holding a martini"],
+      ["Frog in a Prince Suit", '3:30', '46d174acb53f2fd997dc0f34adc35fe5', 'c0028502490b70a96c9b15d5a028dc79', "You are not as cute as your brain computes.", '#9D7936', "Frog in a Prince Suit: Asmar in a tuxedo with a frog for a bow tie"],
+      ["Witch Blair", '3:54', 'd27127c2d8921112f2ae98a8faa69849', 'eaa415e91ec54c02f4b99229c95feac1', "No, I’m fine. I just lied.", '#80576E', "Witch Blair: a ringed hand holding a white lily"],
+      ["Bye Bye Birdie", '3:54', 'affb9d4c6030d22362dca27b6a3f8c8c', '71dfda5c03dab1cc6bc091a39ca655ee', "Funny how you love me when I’m nonchalant-y.", '#3B2314', "Bye Bye Birdie: Lilac and a small bird"],
+      ["So Board", '3:33', 'a02729fb115c068da0bbe27b01376cf4', 'a00e8032d5d3a61e934c72ca42ff473e', "If it points to no, then I guess I’ll know.", '#74634E', "So Board: Lilac at a Ouija board with a ghostly hand"],
+      ["Blame the Moon", '4:39', 'bfd1612259fe31650d17d5cf54ca461c', 'ee2b854ccbe7d083b5588b687201d58f', "We crash on purpose then pretend it’s the moon.", '#11242A', "Blame the Moon: the title written across a full moon"],
+      ["Friendship Autopsy", '4:02', 'f0e0d288ca84a11f139199f0f79765d8', '863341b72cffcf4634101e72a504989b', "Thought we were chosen family.", '#174445', "Friendship Autopsy: a torn photo of friends stitched back together"],
+      ["Costume Party", '4:22', 'd8ce2b00a80b9b78014a47a3bfa06ff4', '00c171162a893f2477be1f01714092e7', "Everybody came disguised. I showed up in my birthday suit.", '#B3596C', "Costume Party: a woman with a bob holding a smiling white mask"],
+      ["Self Protection", '4:17', '236be47e07c6fc91773023bb078367d6', '0423f255a101fc362af863d7a038a10c', "Baby, this ain’t love. This is just your self-protection.", '#2E5167', "Self Protection: an eye at a brass door peephole"],
+      ["Why Are You Behaving Like This?", '3:50', '23db2f86268def6e25798761ede099e8', '1760663bffe18770ca3497758aa7c47d', "Why are you behaving like this, nana?", '#C54D1B', "Why Are You Behaving Like This?: white trousers and shoes tied together by their laces"],
+      ["If I Never Met You", '3:43', 'a1670fe1a289181d4b1f9c1e315cebdc', '24fe6f3692476e9348240221667157f8', "Wish I knew who I could be if I never met you.", '#D1B993', "If I Never Met You: two faces in the lines of a palm"]
     ];
 const SHOP=[
         { kind: 'Jewellery', name: 'Lilac\u2019s Palm-Frond Earring', line: 'Sold single, the way she wears it. For the girls who keep the pins.', img: 'merch/merch-palm-earring.webp', fit: 'cover', alt: 'A pair of long gold palm-frond drop earrings on a cream background' },
@@ -561,8 +573,11 @@ const MEMBERS=[
         { name: 'Yamm', role: 'Bass', arcana: 'I · The Magician', img: B('0e89cd1ce10a794e8f268718cf4a19f0'), alt: 'Yamm as The Magician, holding the Magician card', accent: '#D9B26A', line: 'Already saw how this ends.' },
         { name: 'Lattam', role: 'Drums', arcana: 'IX · The Hermit', img: B('19831b338b929d3a304159659cdb5bd8'), alt: 'Lattam as The Hermit, beside a lantern marked IX', accent: '#8FA6D9', line: 'Says nothing. Reads everything.' }
       ];
-const tracks=T.map((r,i)=>({title:r[0],len:r[1],audio:B(r[3]),line:r[4],num:R[i],card:B(CARDS[i]),obj:B(OBJ[i])}));
-let cur=null, drawn=Math.floor(Math.random()*T.length);
+const tracks=T.map((r,i)=>({title:r[0],len:r[1],art:B(r[2]),audio:B(r[3]),line:r[4],color:r[5],alt:r[6],slug:r[0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),num:R[i],card:B(CARDS[i]),obj:B(OBJ[i])}));
+/* text colour with the better contrast on a song colour */
+const lin=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)}, Lum=h=>{const n=parseInt(h.slice(1),16);return .2126*lin(n>>16)+.7152*lin(n>>8&255)+.0722*lin(n&255)};
+const onColor=h=>{const L=Lum(h), cream=(Lum('#F9D9A6')+.05)/(L+.05), ink=(L+.05)/(Lum('#101013')+.05);return cream>=ink?'#F9D9A6':'#101013'};
+let cur=null, drawn=Math.floor(Math.random()*T.length), openCard=null, shownVision=null, visionScroll=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hero=$('hero'), player=$('player');
@@ -570,7 +585,22 @@ function renderActs(){
   const R=[-4,2.5,-1.5,3.5,-2.5,1.5,-3,2], Y=[0,34,-8,22,6,40,-4,18];
   $('acts').innerHTML=`<div class="act act-all"><div class="act-cards">`+
    tracks.map((t,i)=>{const on=i===cur;return `<button type="button" data-play="${i}" class="layl-card spread-card" aria-label="Play ${esc(t.title)}" style="--r:${R[i%8]}deg;--y:${Y[(i+3)%8]}px;cursor: pointer; font-family: inherit; color: #101013; background: transparent; border: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; align-items: stretch;"><img src="${t.card}" alt="" loading="lazy" width="600" height="1289" style="width: 100%; height: auto; aspect-ratio: 600 / 1289; object-fit: contain; display: block;${on?' filter: drop-shadow(0 0 0 #F52B7B) drop-shadow(0 0 12px #F52B7B);':''}"><span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-align: center; color: ${on?'#F52B7B':'#101013'};">${on?'Playing':'Play'} · ${esc(t.title)}</span></button>`}).join('')+`</div></div>`;
+  placeVision();
 }
+/* the song's artwork pops open under the row of the card you pressed */
+function placeVision(){
+  if(openCard===null){ shownVision=null; return; }
+  const g=document.querySelector('#acts .act-cards'); if(!g) return; const cards=[...g.querySelectorAll('.spread-card')];
+  const cols=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length||1, end=Math.min(cards.length-1,Math.floor(openCard/cols)*cols+cols-1);
+  const t=tracks[openCard], v=document.createElement('div'); v.className='vision'+(shownVision===openCard?' still':''); shownVision=openCard;
+  v.setAttribute('role','region'); v.setAttribute('aria-label',t.title+', the artwork');
+  v.style.setProperty('--c',t.color); v.style.setProperty('--fg',onColor(t.color));
+  v.innerHTML=`<img src="${t.art}" alt="${esc(t.alt)}" width="1400" height="788"><div class="vision-cap"><span class="vision-no">Track ${t.num} · ${t.len}</span><span class="vision-t">${esc(t.title)}</span><span class="vision-q">“${esc(t.line)}”</span><span class="vision-acts"><a href="lyrics.html#${t.slug}" class="vision-b">Lyrics</a><button type="button" class="vision-b" data-act="visionClose">Close</button></span></div>`;
+  cards[end].after(v); visionCols=cols;
+  const gr=g.getBoundingClientRect(), cr=cards[openCard].getBoundingClientRect(); v.style.setProperty('--x',((cr.left+cr.width/2-gr.left)/gr.width*100).toFixed(2)+'%');
+  if(visionScroll){ visionScroll=false; let y=0; for(let el=v; el; el=el.offsetParent) y+=el.offsetTop; const nb=$('nowbar'), bar=nb.hidden?0:nb.offsetHeight+16+(innerWidth<=700&&!$('karaoke').hidden?26:0), pad=24, h=v.offsetHeight, room=innerHeight-bar-2*pad; let to=scrollY; if(h>room||y-pad<scrollY) to=y-pad; else if(y+h>scrollY+innerHeight-bar-pad) to=y+h-(innerHeight-bar-pad); if(Math.abs(to-scrollY)>2) scrollTo({top:to,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); }
+}
+let visionT=0, visionCols=0; window.addEventListener('resize',()=>{ if(openCard===null) return; clearTimeout(visionT); visionT=setTimeout(()=>{ const g=document.querySelector('#acts .act-cards'); const c=g?getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length:0; if(c!==visionCols){ visionCols=c; shownVision=openCard; renderActs(); } },150); });
 let firstDraw=true; const deck=[];
 function renderDrawn(){const t=tracks[drawn]; $('drawnCard').src=t.card; $('drawnCard').alt='Tarot card '+t.num+': '+t.title; $('drawnLine').textContent=t.line;
   $('drawKick').textContent='The crystal ball says'; $('drawnMeta').textContent='From track '+t.num+', '+t.title+' · '+t.len; }
@@ -648,9 +678,12 @@ player.addEventListener('seeked',()=>{ K.line=-2; LP.line=-2; kTick(); });
 player.addEventListener('loadedmetadata',()=>{ kReset(); if(LP.open){ lpBuild(); lpTick(true); } });
 
 document.addEventListener('click',e=>{
-  const p=e.target.closest('[data-play]'); if(p){play(+p.dataset.play);return;}
+  const p=e.target.closest('[data-play]'); if(p){ const i=+p.dataset.play;
+    if(p.classList.contains('spread-card')){ if(openCard===i){ openCard=null; renderActs(); return; } openCard=i; visionScroll=true; if(cur===i){ renderActs(); return; } }
+    play(i); return; }
   const a=e.target.closest('[data-act]'); if(!a) return; const k=a.dataset.act;
   if(k==='playAll') play(0); else if(k==='playDrawn') play(drawn);
+  else if(k==='visionClose'){ openCard=null; renderActs(); }
   else if(k==='next') play(nextIdx());
   else if(k==='draw') drawNext();
   else if(k==='toggleSound') setSound(hero.muted);
