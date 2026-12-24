@@ -222,7 +222,7 @@ main.arriving{animation:arrive 1.6s .55s var(--out) both}
 .member{position:relative;display:flex;flex-direction:column;gap:12px;flex:var(--ar) 1 0;min-width:0}
 .member:nth-child(even){margin-top:96px}
 .member-face{position:relative;line-height:0}
-.member img{width:100%;height:auto;border-radius:8px;box-shadow:0 30px 50px -28px rgba(0,0,0,.95);transition:transform .5s var(--out)}
+.member img{width:100%;height:auto;border-radius:5.4%/4%;box-shadow:0 30px 50px -28px rgba(0,0,0,.95);transition:transform .5s var(--out)}
 .member:hover img{transform:rotate(var(--r,-1.5deg)) scale(1.02)}
 .member-name{margin:10px 0 0 -.04em;font:italic 800 clamp(44px,4.6vw,72px)/1 var(--serif);letter-spacing:-.02em;color:var(--cream)}
 .member-role{font:700 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
