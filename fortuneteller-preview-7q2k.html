@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LAY-L — I Guess the Fortune Teller Was Right… (preview)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="LAY-L’s new album, I Guess the Fortune Teller Was Right… Thirteen songs, thirteen tarot cards. Draw one and listen.">
+<meta name="theme-color" content="#0E1319">
+<link rel="icon" href="brand/favicon-gold.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon-gold-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon-gold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="brand/album-title-2027-lockup.webp">
+<link rel="stylesheet" href="ft/ft.css">
+</head>
+<body>
+<a class="skip" href="#reading">Skip to the album</a>
+
+<!-- ============================================================ the opening -->
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateQ" hidden>
+  <canvas id="gateGL" aria-hidden="true"></canvas>
+  <div class="gate-stage" id="gateStage">
+    <div class="gate-ball" id="gateBall">
+      <div class="gate-glass" id="gateGlass"><video id="gateVid" muted loop playsinline preload="auto" poster="v1-poster4.jpg" src="v1-ball-loop4.mp4" aria-hidden="true"></video></div>
+      <img class="gate-overlay" src="band-ball3.webp" alt="" aria-hidden="true" width="1284" height="1284">
+    </div>
+    <img id="gateTitle" class="gate-title" src="brand/album-title-2027-lockup.webp" width="1500" height="642" alt="I Guess the Fortune Teller Was Right…">
+    <button id="gateQ" class="gate-q" type="button">Would you like to know?</button>
+  </div>
+  <p class="gate-hint" aria-hidden="true">LAY-L · The new album</p>
+</div>
+
+<!-- ============================================================ header -->
+<header class="top" id="top">
+  <div class="top-in">
+    <a href="#start" class="top-logo" aria-label="LAY-L, back to the top"><img src="brand/layl-logo-2027.webp" alt="LAY-L" width="640" height="260"></a>
+    <button type="button" class="top-menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="top-nav" id="nav" aria-label="Main">
+      <a href="#reading" data-sec="reading">The Reading</a>
+      <a href="#spread" data-sec="spread">The Spread</a>
+      <a href="#fortune" data-sec="fortune">Your Fortune</a>
+      <a href="#band" data-sec="band">The Readers</a>
+      <a href="#exhibition" data-sec="exhibition">Exhibition</a>
+      <a href="#shop" data-sec="shop">Boutique</a>
+      <a href="lyrics.html" data-navlyrics>Lyrics</a>
+    </nav>
+    <button type="button" class="top-ball" id="ballBtn" aria-label="Look into the crystal ball again" title="Look into the ball again"></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================================================ the ball, for return visits -->
+  <section class="hero" id="start" aria-label="I Guess the Fortune Teller Was Right…">
+    <div class="hero-ball">
+      <div class="hero-glass"><video id="heroVid" muted loop playsinline preload="metadata" poster="v1-poster4.jpg" src="v1-ball-loop4.mp4" aria-label="The four members of LAY-L, then the album title, inside a crystal ball"></video></div>
+      <img src="band-ball3.webp" alt="" aria-hidden="true" width="1284" height="1284">
+    </div>
+    <p class="kicker">LAY-L · The new album</p>
+    <h1><img src="brand/album-title-2027-lockup.webp" width="1500" height="642" alt="I Guess the Fortune Teller Was Right…"></h1>
+    <div class="hero-btns"><a class="btn btn--gold" href="#reading">Draw a card</a><button type="button" class="btn btn--ghost" data-act="playAll">Play the album</button></div>
+  </section>
+
+  <!-- ============================================================ the reading -->
+  <section class="reading" id="reading" aria-labelledby="drawKick">
+    <div class="wrap reading-in">
+      <div class="draw" id="draw"><div class="draw-card" id="drawCard"><img id="drawImg" src="" alt="" width="600" height="1289"><span class="fx-host" id="drawHost"></span></div></div>
+      <div class="reading-text">
+        <p class="kicker" id="drawKick" tabindex="-1">The crystal ball says</p>
+        <p class="reading-q" id="drawLine"></p>
+        <p class="reading-meta" id="drawMeta"></p>
+        <div class="reading-btns"><button type="button" class="btn btn--gold" data-act="playDrawn">Play this song</button><button type="button" class="btn btn--ghost" data-act="draw">Draw another card</button></div>
+        <p class="whisper" id="drawWhisper" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ lyric strip -->
+  <div class="mq" id="mq" role="region" aria-label="Lyrics from the album. Choose one to hear it."><div class="mq-track" id="mqTrack"></div><span class="mq-hint" aria-hidden="true">Tap a lyric ▸ hear it</span></div>
+
+  <!-- ============================================================ the spread -->
+  <section class="spread" id="spread" aria-labelledby="spreadH">
+    <div class="wrap">
+      <div class="spread-head">
+        <div><p class="kicker" id="spreadMeta">The spread</p><h2 class="display" id="spreadH">Thirteen <em>cards.</em></h2></div>
+        <p class="spread-dek">Every song has its own card, and every card has a habit. Point at one and wait. Press it to see its artwork and hear it.</p>
+      </div>
+      <div class="marquee-title" id="mt" aria-hidden="true"><span class="mt-inner" id="mtInner"></span></div>
+      <p class="mt-sub" id="mtSub" aria-hidden="true"></p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ your fortune -->
+  <section class="fortune" id="fortune" aria-labelledby="foH">
+    <div class="wrap">
+      <div class="fo-head">
+        <div><p class="kicker">Your fortune</p><h2 class="display" id="foH">Three cards. <em>One soundtrack.</em></h2></div>
+        <p>Pick three from the deck, face down: what you knew, what you ignored, what you know now. Each one turns into a song, a line from it, and what it means for you.</p>
+      </div>
+      <div class="fo-table">
+        <div class="fo-slots">
+          <div class="fo-slot"><span class="fo-label">What you knew</span><div class="fo-place"></div><div class="fo-read" aria-live="polite"></div></div>
+          <div class="fo-slot"><span class="fo-label">What you ignored</span><div class="fo-place"></div><div class="fo-read" aria-live="polite"></div></div>
+          <div class="fo-slot"><span class="fo-label">What you know now</span><div class="fo-place"></div><div class="fo-read" aria-live="polite"></div></div>
+        </div>
+        <div class="fo-deck" id="foDeck" role="group" aria-label="The deck, face down"></div>
+        <p class="fo-nudge" id="foNudge" aria-live="polite"></p>
+        <div class="fo-seal"><div class="fo-card" id="foPred" aria-hidden="true"></div><p id="foPredText" aria-live="polite"></p></div>
+        <div class="fo-after" id="foAfter" hidden>
+          <button type="button" class="btn btn--gold" data-act="foPlay">Play your fortune</button>
+          <button type="button" class="btn btn--ghost" data-act="foAgain">Shuffle again</button>
+          <button type="button" class="btn btn--ghost" data-act="foCopy">Copy the link</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ the readers -->
+  <section class="band" id="band" aria-labelledby="bandH">
+    <div class="wrap">
+      <p class="kicker">The readers</p>
+      <h2 class="display" id="bandH">Four readers. <em>One table.</em></h2>
+      <div class="band-grid"><div id="members"></div></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ the exhibition -->
+  <section class="exhibit" id="exhibition" aria-labelledby="exH">
+    <div class="wrap ex-head">
+      <div><p class="kicker">The exhibition · 13 title cards, the cover, the band</p><h2 class="display" id="exH">From the reading <em>room</em></h2></div>
+      <p>Every song has its own title card. Move your light across them; drag, swipe or use the arrows. ▸ plays the song.</p>
+      <div class="ex-ctrl"><button type="button" class="ex-btn" data-ex="-1" aria-label="Previous artwork">←</button><button type="button" class="ex-btn" data-ex="1" aria-label="Next artwork">→</button></div>
+    </div>
+    <div class="ex-strip" id="exStrip" tabindex="0" role="region" aria-label="Artwork exhibition, scrolls sideways"></div>
+    <div class="ex-bar"><span id="exBar"></span></div>
+  </section>
+
+  <!-- ============================================================ the boutique -->
+  <section id="shop" class="shopban" aria-labelledby="shopH">
+    <span class="shopban-ghost" aria-hidden="true">Shop</span>
+    <div class="wrap shopban-in">
+      <div>
+        <p class="kicker">The curiosity shop · coming 2027</p>
+        <h2 class="display" id="shopH">Wear the band. <em>Pour the potion.</em></h2>
+        <p class="dek">Plush curses, palm-frond gold, potion shots and a spirit board that sometimes says “I don’t know.” Eighteen oddities from the world of LAY-L.</p>
+        <button type="button" class="btn btn--ink" data-act="openShop" aria-haspopup="dialog">Open the shop ✦</button>
+      </div>
+      <button type="button" class="shopban-fan" data-act="openShop" aria-label="Open the shop"><img src="merch/fan-lamp.webp" alt="" loading="lazy" width="440" height="550" style="--i:0"><img src="merch/fan-headwrap.webp" alt="" loading="lazy" width="440" height="550" style="--i:1"><img src="merch/fan-keychain.webp" alt="" loading="lazy" width="440" height="550" style="--i:2"><img src="merch/fan-cat.webp" alt="" loading="lazy" width="440" height="550" style="--i:3"><img src="merch/fan-voodoo.webp" alt="" loading="lazy" width="440" height="550" style="--i:4"></button>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================ the board + footer -->
+<footer class="foot" id="follow">
+  <div class="board-wrap">
+    <div class="board" id="board" aria-hidden="true">
+      <span class="b-yes">Yes</span><span class="b-no">No</span>
+      <div class="b-letters" id="bLetters"></div>
+      <span class="b-bye">Goodbye</span>
+      <img src="icons2-planchette-r.webp" alt="" class="planchette" id="planchette">
+    </div>
+    <form id="signupForm" class="signup" action="https://formspree.io/f/" method="POST" novalidate>
+      <h2 class="display">Get your reading <em>first.</em></h2>
+      <label for="email">The album and every single, the day they land. Type your email and watch the board.</label>
+      <div class="signup-row">
+        <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+        <input type="hidden" name="interest" value="Newsletter">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <button type="submit" class="btn btn--gold">Sign up</button>
+      </div>
+      <p class="signup-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="wrap foot-cols">
+    <div class="foot-col"><span class="foot-k">Listen</span><p style="margin:0;max-width:320px">Every song on the album plays right here, before it plays anywhere else.</p><a href="#spread">Play the private preview ↑</a></div>
+    <div class="foot-col"><span class="foot-k">Follow</span><a href="https://www.instagram.com/wearelayl/" target="_blank" rel="noopener">Instagram @wearelayl ↗</a><a href="https://www.tiktok.com/@wearelayl" target="_blank" rel="noopener">TikTok @wearelayl ↗</a><a href="https://www.youtube.com/@LAY-LMUSIC" target="_blank" rel="noopener">YouTube @LAY-LMUSIC ↗</a></div>
+    <div class="foot-col"><span class="foot-k">Read</span><a href="lyrics.html">All the lyrics</a><a href="#band">Meet the band</a><a href="#shop">The shop</a></div>
+  </div>
+  <div class="wrap foot-base"><span class="foot-brand"><img src="brand/layl-logo-2027.webp" alt="LAY-L" width="640" height="260"><span>© 2027 QAUS Productions</span></span></div>
+</footer>
+
+<!-- ============================================================ dialogs -->
+<dialog id="shopDlg" class="shopdlg" aria-labelledby="shopDlgH">
+  <div class="shopdlg-head"><div><p class="kicker" style="color:var(--red-lt)">The shop · coming 2027</p><h2 class="display" id="shopDlgH">The curiosity <em>shop</em></h2></div><form method="dialog" style="margin:0"><button class="x" aria-label="Close the shop">Close ×</button></form></div>
+  <div class="shop-grid" id="shopGrid"></div>
+  <p class="shop-note">Nothing is for sale yet. Tap “Notify me” and we’ll tell you when it is. Vinyl pre-orders open after the album. Potion Shots ship with a “Pay attention!” warning card. Please drink responsibly.</p>
+</dialog>
+<dialog id="zoomDlg" class="zdlg" aria-label="Product photo"><form method="dialog" style="margin:0"><button class="x" aria-label="Close">×</button></form><img id="zImg" src="" alt=""><p id="zName"></p></dialog>
+<dialog id="notifyDlg" class="ndlg" aria-labelledby="ndlgH">
+  <form method="dialog" style="margin:0"><button class="x" aria-label="Close">×</button></form>
+  <p class="kicker">The shop</p><h2 id="ndlgH"></h2><p id="ndlgP" class="p"></p>
+  <form id="notifyForm" class="signup-row" action="https://formspree.io/f/" method="POST" novalidate>
+    <input name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email">
+    <input type="hidden" name="interest" value="">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <button type="submit" class="btn btn--gold">Notify me</button>
+  </form>
+  <p class="signup-msg" role="status" aria-live="polite"></p>
+</dialog>
+
+<!-- ============================================================ the lyrics reader -->
+<div id="lyPanel" class="lyp" role="dialog" aria-label="Lyrics" hidden>
+  <div class="lyp-head"><div><span class="lyp-k">Lyrics · <span id="lypNum"></span></span><span id="lypTitle" class="lyp-t"></span></div><button type="button" class="x" id="lyClose" aria-label="Close lyrics">Close</button></div>
+  <div id="lypBody" class="lyp-body"></div>
+  <a id="lypFull" href="lyrics.html" target="_blank" rel="noopener" class="lyp-full">Open the full lyrics page in a new tab ↗</a>
+</div>
+
+<!-- ============================================================ the player -->
+<div class="pl" id="pl" role="region" aria-label="Music player">
+  <div class="karaoke" id="karaoke" aria-hidden="true" hidden><p id="kLine"></p><p id="kNext"></p></div>
+  <button type="button" class="pl-card" id="plCard" aria-label="Show this song’s card"><img id="plCardImg" src="deck4-card01.webp" alt="" width="605" height="1289"></button>
+  <div class="pl-meta"><span class="pl-k" id="plK"></span><span class="pl-t" id="plTitle"></span></div>
+  <div class="pl-ctrl"><button type="button" class="pl-b" id="plPrev" aria-label="Previous song"></button><button type="button" class="pl-b big" id="plPlay" aria-label="Play"></button><button type="button" class="pl-b" id="plNext" aria-label="Next song"></button></div>
+  <div class="pl-acts"><button type="button" class="pl-pill" id="plLyrics" aria-expanded="false" aria-controls="lyPanel">Lyrics</button></div>
+  <div class="pl-prog"><span id="plCur">0:00</span><div class="pl-seek" id="plSeek" role="slider" tabindex="0" aria-label="Position in the song" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="pl-fill" id="plFill"></div><div class="pl-moon" id="plMoon"></div></div><span id="plDur">0:00</span></div>
+  <audio id="player" preload="metadata"></audio>
+</div>
+
+<script src="lyrics-sync.js"></script>
+<script src="ft/data.js"></script>
+<script src="ft/fx.js"></script>
+<script src="ft/ft.js"></script>
+</body>
+</html>
